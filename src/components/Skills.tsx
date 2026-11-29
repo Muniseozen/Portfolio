@@ -53,15 +53,15 @@ export default function Skills() {
   return (
     <section id="skills" className="py-8 px-6">
       <div className="max-w-5xl mx-auto">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "0px 0px -150px 0px" }} transition={{ duration: 0.6 }} className="mb-8">
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "0px 0px -40px 0px" }} transition={{ duration: 0.6 }} className="mb-8">
           <h2 className="section-title text-5xl md:text-6xl font-black mb-2 pr-2"><span className="gradient-text">Skills</span></h2>
           <p className="text-zinc-500 text-base max-w-xl mt-2">{m.skills.tagline}</p>
         </motion.div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {skillCategories.map((category, index) => (
-            <motion.div key={category.title} initial={{ opacity: 0, y: 30, scale: 0.95 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, margin: "0px 0px -150px 0px" }}
+            <motion.div key={category.title} initial={{ opacity: 0, y: 30, scale: 0.95 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, margin: "0px 0px -40px 0px" }}
               transition={{ duration: 0.5, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
-              className={`card-dark rounded-xl p-5 border-l-2 ${category.border}`}
+              className={`card-dark rounded-xl p-4 border-l-2 ${category.border}`}
             >
               <div className="flex items-center gap-3 mb-2">
                 <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${category.gradient} flex items-center justify-center text-xs font-mono font-bold text-white`}>{category.icon}</div>
@@ -70,7 +70,7 @@ export default function Skills() {
                   <span className="text-sm text-zinc-600">{m.skills.categoryTaglines[index]}</span>
                 </div>
               </div>
-              <div className="flex flex-wrap gap-1 mt-3">
+              <div className="flex flex-wrap gap-1 mt-2.5">
                 {category.skills.map((skill) => (
                   <span key={skill} className="px-2 py-0.5 rounded-full text-xs font-mono bg-black/[0.03] border border-black/[0.06] text-zinc-500">{skill}</span>
                 ))}
@@ -83,9 +83,9 @@ export default function Skills() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "0px 0px -150px 0px" }}
+          viewport={{ once: true, margin: "0px 0px -40px 0px" }}
           transition={{ duration: 0.6 }}
-          className="mt-8 mb-6"
+          className="mt-6 mb-3"
         >
           <h3 className="text-lg font-mono uppercase tracking-widest text-zinc-500">Tools</h3>
         </motion.div>
@@ -95,13 +95,13 @@ export default function Skills() {
               key={category.title}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "0px 0px -150px 0px" }}
+              viewport={{ once: true, margin: "0px 0px -40px 0px" }}
               transition={{ duration: 0.4, delay: catIndex * 0.06 }}
               // PC ではツールの数に応じて幅を配分し、4つ並ぶ PM/Collaboration でも折り返さないようにする（スマホは均等）
               style={{ "--grow": category.tools.length } as React.CSSProperties}
-              className="card-dark rounded-xl p-4 flex-1 min-w-[140px] md:[flex-grow:var(--grow)]"
+              className="card-dark rounded-xl px-4 py-3 flex-1 min-w-[140px] md:[flex-grow:var(--grow)]"
             >
-              <p className="text-xs font-mono text-zinc-500 mb-3">{category.title}</p>
+              <p className="text-xs font-mono text-zinc-500 mb-2">{category.title}</p>
               <div className="flex flex-wrap gap-4 justify-start">
                 {category.tools.map((tool) => (
                   <div key={tool.name} className="flex flex-col items-center gap-1.5 w-14">
@@ -120,9 +120,9 @@ export default function Skills() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "0px 0px -150px 0px" }}
+          viewport={{ once: true, margin: "0px 0px -40px 0px" }}
           transition={{ duration: 0.6 }}
-          className="mt-8 mb-4"
+          className="mt-6 mb-3"
         >
           <h3 className="text-lg font-mono uppercase tracking-widest text-zinc-500">Certifications</h3>
         </motion.div>
@@ -132,9 +132,9 @@ export default function Skills() {
               key={cert.name}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "0px 0px -150px 0px" }}
+              viewport={{ once: true, margin: "0px 0px -40px 0px" }}
               transition={{ duration: 0.4, delay: index * 0.08 }}
-              className="card-dark rounded-xl p-5 text-center"
+              className="card-dark rounded-xl px-5 py-3 text-center"
             >
               <p className="text-sm font-medium text-zinc-900 leading-tight">{cert.name}</p>
               {cert.detail && (

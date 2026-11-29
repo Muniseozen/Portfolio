@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { getImageProps } from "next/image";
 import { useLocale } from "@/i18n/LocaleContext";
+import { isStarted, subscribeSound } from "@/lib/sound";
 import InteractiveAvatar, { AVATAR_TYPING_EVENT } from "@/components/InteractiveAvatar";
 
 
@@ -225,14 +226,39 @@ export default function Hero() {
   const { scrollYProgress } = useScroll();
   const opacity = useTransform(scrollYProgress, [0, 0.25], [1, 0]);
   const { m } = useLocale();
-  // 写真は PC 用（横長）とスマホ用（縦長）を画面幅で切り替える
-  const { props: { srcSet: desktopSrc } } = getImageProps({ alt: "", src: "/images/office.jpg", width: 1670, height: 942, sizes: "100vw", quality: 90, priority: true });
+  // Scroll の案内は、スタート（最初のクリック）してスクロールできるようになってから出す。スマホはスクロールを止めないので最初から
+  const canScroll = useSyncExternalStore(subscribeSound, () => isStarted() || "ontouchstart" in window, () => false);
+  // 写真は PC 用（横長。壁のない机だけの透過画像で、壁はサイトの背景を見せる）とスマホ用（縦長）を画面幅で切り替える
+  const { props: { srcSet: desktopSrc } } = getImageProps({ alt: "", src: "/images/office-desk.webp", width: 1670, height: 942, sizes: "100vw", quality: 90, priority: true });
   const { props: { srcSet: mobileSrc, ...imgProps } } = getImageProps({ alt: "", src: "/images/office-mobile.jpg", width: 941, height: 1672, sizes: "100vw", priority: true });
   const line1 = "Hello, I'm";
   const line2 = ["Munise", "Haruyama."];
 
   return (
     <section id="home" className="relative overflow-hidden h-svh min-h-[720px] lg:min-h-[560px]">
+
+      {/* 壁の柄（アーチと半円）。PC は机だけの透過画像なので、その奥の壁として見せる。下に向かって消し、机の手前は見せない
+           スマホは壁の入った写真を使うので出さない */}
+      <div
+        aria-hidden
+        className="hidden lg:block absolute inset-0 pointer-events-none opacity-60"
+        style={{ maskImage: "linear-gradient(to bottom, black 60%, transparent 90%)", WebkitMaskImage: "linear-gradient(to bottom, black 60%, transparent 90%)" }}
+      >
+        <svg
+          className="absolute inset-0 w-full h-full"
+          viewBox="0 -50 1500 884"
+          fill="none"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <path d="M1071 237.5C1071 154.381 1138.38 87 1221.5 87C1304.62 87 1372 154.381 1372 237.5C1372 320.619 1304.62 388 1221.5 388H1071V237.5Z" fill="#FAEFEB" />
+          <path d="M1066 -77.5C1066 5.619 1133.38 73 1216.5 73C1299.62 73 1367 5.619 1367 -77.5C1367 -160.619 1299.62 -228 1216.5 -228H1066V-77.5Z" fill="#FAE8EC" />
+          <path d="M479 241.5C479 163.904 541.904 101 619.5 101C697.096 101 760 163.904 760 241.5C760 319.096 697.096 382 619.5 382H479V241.5Z" fill="#FAE8EC" />
+          <path d="M479 395H1056V423.5C1056 582.834 926.834 712 767.5 712C608.166 712 479 582.834 479 423.5V395Z" fill="#FAE8EC" />
+          <path d="M1071 547.5C1071 630.619 1138.38 698 1221.5 698C1304.62 698 1372 630.619 1372 547.5C1372 464.381 1304.62 397 1221.5 397H1071V547.5Z" fill="#FAEFEB" />
+          <path d="M1056 241.5C1056 163.904 993.096 101 915.5 101C837.904 101 775 163.904 775 241.5V382H1056V241.5Z" fill="#FAEFEB" />
+          <path d="M296 73C388.784 73 464 148.216 464 241V544C464 636.784 388.784 712 296 712C203.216 712 128 636.784 128 544V241C128 148.216 203.216 73 296 73ZM297.5 397C218.8 397 155 461.806 155 540.507C155 618.103 217.904 682 295.5 682C373.096 682 436 619.096 436 541.5V397H297.5Z" fill="#FAE8EC" />
+        </svg>
+      </div>
 
       {/* ── Office background
            スマホは縦長、lg 以上は横長の写真を、下（机）が切れないよう下寄せで画面いっぱいに表示する
@@ -250,14 +276,14 @@ export default function Hero() {
              アバターより先に描き、重なったところはアバターの後ろに隠れるようにする
              PC: 左上に PC 画面、右横にスマホ（どちらも端がアバターに少し隠れる）、頭の上に小さなパレット／スマホ: 頭の左右に小さく2つ
              高さの低い画面ではパレットだけ隠す */}
-        <div aria-hidden className="absolute left-1/2 -translate-x-1/2 bottom-[17.5%] w-[55%] aspect-square lg:left-[73.5%] lg:bottom-[4.5%] lg:h-[65%] lg:w-auto pointer-events-none">
+        <div aria-hidden className="absolute left-1/2 -translate-x-1/2 bottom-[17.5%] w-[55%] aspect-square lg:left-[70%] lg:bottom-[4.5%] lg:h-[65%] lg:w-auto pointer-events-none">
           {/* スマホと PC 画面は大きめ、パレットは小さめにしてメリハリをつける */}
           <FloatingLaptop className="absolute origin-top-left scale-[0.45] lg:scale-[1.3] left-[-22%] top-0 lg:left-[-14%] lg:top-[-4%]" delay={1.3} />
           <FloatingPhone className="absolute origin-top-left scale-[0.8] hidden lg:block lg:left-[77%] lg:top-[4%]" delay={1.5} />
           <FloatingPalette className="absolute origin-top-left scale-[0.45] lg:scale-[0.9] [@media(max-height:719px)]:hidden left-[80%] top-[32%] lg:left-[40%] lg:top-[-14%]" delay={1.7} />
         </div>
         <div
-          className="absolute left-1/2 -translate-x-1/2 bottom-[17.5%] w-[55%] aspect-square lg:left-[73.5%] lg:bottom-[4.5%] lg:h-[65%] lg:w-auto"
+          className="absolute left-1/2 -translate-x-1/2 bottom-[17.5%] w-[55%] aspect-square lg:left-[70%] lg:bottom-[4.5%] lg:h-[65%] lg:w-auto"
           // 大きさは椅子の背もたれとのバランスで決めている（スマホ・PC 共通）。下端のなじませは InteractiveAvatar 側で画像だけにかける
         >
           <InteractiveAvatar label={m.hero.avatarLabel} />
@@ -308,7 +334,7 @@ export default function Hero() {
       {/* SCROLL のあたりは次のセクションの背景色へなじませる */}
       <div className="absolute inset-x-0 bottom-0 h-16 z-[5] pointer-events-none bg-gradient-to-b from-transparent to-[#f6e6e0]" />
 
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.5, duration: 1 }} className="absolute z-10 bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: canScroll ? 1 : 0 }} transition={{ delay: 0.6, duration: 1 }} className="absolute z-10 bottom-3 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
         <span className="text-xs text-zinc-500 tracking-widest uppercase">Scroll</span>
         <div className="animate-float" style={{ "--float-y": "6px", animationDuration: "1.5s" } as React.CSSProperties}>
           <svg className="w-5 h-5 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>

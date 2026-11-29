@@ -21,11 +21,8 @@ export type Messages = {
     avatarLabel: string;
   };
   about: {
-    tagline: string;
-    selfIntroTitle: string;
+    chatQuestion: string;
     selfIntroParagraphs: Paragraph[];
-    valuesTitle: string;
-    values: { label: string; description: string }[];
     careerLinkDescription: string;
   };
   skills: {
@@ -78,18 +75,13 @@ export type Messages = {
 export const messages: Record<Locale, Messages> = {
   ja: {
     hero: {
-      intro: "アイデアを整理して、デザインして、動く形へ。\nUIデザインを軸に、iOSアプリやWebの実装、企画の整理まで関わっています。\n話して、つくって、試して。少しずつ形にしていくのが好きです。",
+      intro: "アイデアを整理して、デザインして、動く形へ。\n話して、つくって、試して、もっと良い形へ。",
       avatarLabel: "アバター。マウスを動かすと目線が追いかけ、クリックすると手を振ります",
     },
     about: {
-      tagline: "これまでのことと、ものづくりで大切にしていること。",
-      selfIntroTitle: "自己紹介",
+      chatQuestion: "はじめまして！自己紹介をお願いできますか？",
       selfIntroParagraphs: [
-        [
-          { text: "はじめまして、" },
-          { text: "Munise（むにせ）" },
-          { text: "です。アイデアを整理して、デザインして、動く形にするところまで手がけています。" },
-        ],
+        [{ text: "はじめまして、Munise（むにせ）です。" }],
         [
           { text: "18歳で、大学進学のためにトルコから日本へ。テレビ制作の現場を経て、今は" },
           { text: "UIデザイン" },
@@ -98,31 +90,10 @@ export const messages: Record<Locale, Messages> = {
         [
           { text: "大切にしているのは、" },
           { text: "「どうすれば、もっと伝わるだろう？」" },
-          { text: "と考えること。使う人が迷わず、開発する人も実装しやすい設計を目指しています。" },
+          { text: "と考えること。ユーザーや競合をリサーチして、本当に必要なものから考えます。使う人が迷わず、開発する人も実装しやすい設計を目指しています。" },
         ],
-        [
-          { text: "「やってみよう」と、まず動いてみるタイプ" },
-          { text: "です。話して、つくって、試して。関わる人の声を聞きながら、アイデアや課題、優先順位を整理し、プロジェクトを前に進めることも得意です。それぞれの得意を活かして、一緒に少しずつ形にしていく時間が好きです。" },
-        ],
-      ],
-      valuesTitle: "大切にしていること",
-      values: [
-        {
-          label: "コミュニケーション",
-          description: "言葉の裏にある意図もくみ取り、認識のズレを防ぎます。",
-        },
-        {
-          label: "リサーチ",
-          description: "ユーザーや競合から、本当に必要なものを考えます。",
-        },
-        {
-          label: "実行力",
-          description: "まず形にして、そこから磨いていきます。",
-        },
-        {
-          label: "成長",
-          description: "変化に合わせて学び続け、より良い形にしていきます。",
-        },
+        [{ text: "「やってみよう」と、まず動いてみるタイプです。まず形にして、そこから磨いていく実行力が強みです。関わる人とのコミュニケーションでは、言葉の裏にある意図までくみ取って、認識のズレを防ぎます。" }],
+        [{ text: "変化に合わせて学び続けて、成長していきたいと思っています。それぞれの得意を活かして、一緒に形にしていく時間が好きです。" }],
       ],
       careerLinkDescription: "4年間の成長軌跡。",
     },
@@ -185,18 +156,13 @@ export const messages: Record<Locale, Messages> = {
   },
   en: {
     hero: {
-      intro: "Organizing ideas, designing them, and turning them into something that works.\nWith UI design at the core, I work across iOS and web implementation and shaping the plan.\nTalk, build, test. I love bringing things to life step by step.",
+      intro: "Organizing ideas, designing them, and turning them into something that works.\nTalk, build, test, and make it better.",
       avatarLabel: "Avatar. Its eyes follow your mouse, and it waves when you click",
     },
     about: {
-      tagline: "My story so far, and what I value in making things.",
-      selfIntroTitle: "About me",
+      chatQuestion: "Hi! Could you tell me a bit about yourself?",
       selfIntroParagraphs: [
-        [
-          { text: "I'm " },
-          { text: "Munise" },
-          { text: " — nice to meet you. I take ideas all the way from sorting them out and designing them to turning them into something that works." },
-        ],
+        [{ text: "Hi, I'm Munise — nice to meet you." }],
         [
           { text: "I came to Japan from Turkey at 18 to go to university. After working in TV production, I now work with " },
           { text: "UI design" },
@@ -205,31 +171,10 @@ export const messages: Record<Locale, Messages> = {
         [
           { text: "What I care about most is asking, " },
           { text: "\"How can this come across even better?\"" },
-          { text: " I aim for a well-planned structure that users can navigate without getting lost and that developers can implement easily." },
+          { text: " I research users and competitors and start from what's truly needed. I aim for designs that users can navigate without getting lost and that developers can build easily." },
         ],
-        [
-          { text: "I'm the type who says \"let's try it\" and gets moving first." },
-          { text: " Talk, build, test. I'm also good at listening to the people involved, sorting out ideas, issues, and priorities, and moving projects forward. I love bringing things to life together step by step, with everyone making the most of their strengths." },
-        ],
-      ],
-      valuesTitle: "What I value",
-      values: [
-        {
-          label: "COMMUNICATION",
-          description: "I read the intent behind the words to keep everyone aligned.",
-        },
-        {
-          label: "RESEARCH",
-          description: "I look at users and competitors to find what really matters.",
-        },
-        {
-          label: "EXECUTION",
-          description: "I build something real first, then refine it.",
-        },
-        {
-          label: "GROWTH",
-          description: "I keep learning and keep improving the work.",
-        },
+        [{ text: "I'm the type who says \"let's try it\" and gets moving. My strength is execution: building something real first, then refining it. When working with people, I read the intent behind their words to keep everyone aligned." }],
+        [{ text: "I want to keep learning and growing as things change. I love the time spent bringing things to life together, with everyone making the most of their strengths." }],
       ],
       careerLinkDescription: "A four-year journey of growth.",
     },

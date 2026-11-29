@@ -119,6 +119,12 @@ section { position: relative; overflow-x: clip; scroll-margin-top: 72px; }
   animation: float 5s ease-in-out infinite;
 }
 
+/* About のチャットの「…」（入力中） */
+@keyframes typing-dot { 0%, 60%, 100% { opacity: 0.35; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+.animate-typing-dot {
+  animation: typing-dot 1s ease-in-out infinite;
+}
+
 /* Hero の PC 画面で、コードを書いている位置のカーソル点滅 */
 @keyframes caret-blink { 50% { opacity: 0; } }
 .animate-caret {
@@ -137,6 +143,7 @@ section { position: relative; overflow-x: clip; scroll-margin-top: 72px; }
   .animate-marquee-reverse,
   .animate-float,
   .animate-caret,
+  .animate-typing-dot,
   .animate-number-fall,
   .animate-spin,
   .animate-ping,

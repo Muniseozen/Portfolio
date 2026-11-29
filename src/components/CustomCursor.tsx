@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { isStarted, subscribeSound } from "@/lib/sound";
 
 export default function CustomCursor() {
   const mouseX = useMotionValue(0);
@@ -10,7 +11,7 @@ export default function CustomCursor() {
   const isHover = useMotionValue(0);
   const isTouchRef = useRef(false);
   // 最初のクリックまでは「Click to start」と出す（ブラウザは操作するまで音を出せないため。クリックで BGM が鳴り、アバターが挨拶する）
-  const [started, setStarted] = useState(false);
+  const started = useSyncExternalStore(subscribeSound, isStarted, () => false);
 
   // Ring follows with a soft spring delay
   const springConfig = { damping: 25, stiffness: 300, mass: 0.5 };
@@ -23,6 +24,15 @@ export default function CustomCursor() {
   const ringScale = useTransform(hover, [0, 1], [32 / 52, 1]);
   const ringBg = useTransform(hover, [0, 1], ["rgba(168,48,95,0)", "rgba(168,48,95,0.08)"]);
   const dotScale = useTransform(hover, [0, 1], [1, 0]);
+
+  // 「Click to start」が出ているあいだはホイールでスクロールさせない（クリックかキー入力でスタートしてから）
+  // スマホはこの表示が出ないので止めない。overflow: hidden だとスクロールバーが消えて横にずれるため、ホイールだけ止める
+  useEffect(() => {
+    if (started || "ontouchstart" in window) return;
+    const block = (e: WheelEvent) => e.preventDefault();
+    window.addEventListener("wheel", block, { passive: false });
+    return () => window.removeEventListener("wheel", block);
+  }, [started]);
 
   useEffect(() => {
     if ("ontouchstart" in window) {
@@ -44,10 +54,6 @@ export default function CustomCursor() {
       isHover.set(hit ? 1 : 0);
     };
 
-    const handleStart = () => setStarted(true);
-    window.addEventListener("pointerdown", handleStart, { once: true });
-    window.addEventListener("keydown", handleStart, { once: true });
-
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
     window.addEventListener("mouseover", handlePointerOver, { passive: true });
     document.addEventListener("mouseleave", () => opacity.set(0));
@@ -57,8 +63,6 @@ export default function CustomCursor() {
       document.body.style.cursor = "";
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseover", handlePointerOver);
-      window.removeEventListener("pointerdown", handleStart);
-      window.removeEventListener("keydown", handleStart);
     };
   }, [mouseX, mouseY, opacity, isHover]);
 
