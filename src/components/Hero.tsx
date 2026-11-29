@@ -226,7 +226,7 @@ export default function Hero() {
   const { scrollYProgress } = useScroll();
   const opacity = useTransform(scrollYProgress, [0, 0.25], [1, 0]);
   const { m } = useLocale();
-  // Scroll の案内は、スタート（最初のクリック）してスクロールできるようになってから出す。スマホはスクロールを止めないので最初から
+  // Scroll の案内は、スタート（最初のクリック）してスクロールできるようになってから出す。スマホは机とパソコンに重なるので出さない
   const canScroll = useSyncExternalStore(subscribeSound, () => isStarted() || "ontouchstart" in window, () => false);
   // 写真は PC 用（横長）とスマホ用（PC の画像から椅子のまわりを切り抜いたもの）を画面幅で切り替える。どちらも壁のない机だけの透過画像で、壁はサイトの背景と柄を見せる
   const { props: { srcSet: desktopSrc } } = getImageProps({ alt: "", src: "/images/office-desk.webp", width: 1670, height: 942, sizes: "100vw", quality: 90, priority: true });
@@ -353,7 +353,7 @@ export default function Hero() {
       {/* SCROLL のあたりは次のセクションの背景色へなじませる */}
       <div className="absolute inset-x-0 bottom-0 h-16 z-[5] pointer-events-none bg-gradient-to-b from-transparent to-[#f6e6e0]" />
 
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: canScroll ? 1 : 0 }} transition={{ delay: 0.6, duration: 1 }} className="absolute z-10 bottom-3 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: canScroll ? 1 : 0 }} transition={{ delay: 0.6, duration: 1 }} className="absolute z-10 bottom-3 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2">
         <span className="text-xs text-zinc-500 tracking-widest uppercase">Scroll</span>
         <div className="animate-float" style={{ "--float-y": "6px", animationDuration: "1.5s" } as React.CSSProperties}>
           <svg className="w-5 h-5 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>

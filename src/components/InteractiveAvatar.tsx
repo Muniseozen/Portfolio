@@ -252,13 +252,13 @@ export default function InteractiveAvatar({ label }: { label: string }) {
   }, []);
 
   return (
-    <button ref={wrapRef} type="button" aria-label={label} className="absolute inset-0 w-full h-full">
+    <button ref={wrapRef} type="button" aria-label={label} className="absolute inset-0 w-full h-full rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-[#a8305f]/50">
       {/* 全フレームを読み込むまでのデフォルト画像（作業中の1枚目） */}
       {/* eslint-disable-next-line @next/next/no-img-element -- canvas と同じ素材をそのまま重ねるため */}
       <img ref={fallbackRef} src={`${BASE}/lite/idle_001.webp`} alt="" className="absolute inset-0 w-full h-full" style={FADE_BOTTOM} />
       <canvas ref={canvasRef} width={CANVAS} height={CANVAS} className="relative w-full h-full" style={FADE_BOTTOM} />
-      {/* 手が上がったときに出るチャット風のポップアップ。セリフを順番に下へ積み、少ししたらまとめて消す。顔にかからないよう、PC は頭の左に置く */}
-      <span aria-hidden className="absolute top-[7%] right-[15%] lg:right-[72%] lg:top-[40%] flex flex-col items-end gap-1.5 pointer-events-none">
+      {/* 手が上がったときに出るチャット風のポップアップ。セリフを順番に下へ積み、少ししたらまとめて消す。顔にかからないよう、PC は頭の左、スマホは頭の上に置く */}
+      <span aria-hidden className="absolute bottom-[96%] right-[4%] lg:bottom-auto lg:right-[72%] lg:top-[40%] flex flex-col items-end gap-1.5 pointer-events-none">
         <AnimatePresence>
           {LINES.slice(0, shown).map((line) => (
             <motion.span
