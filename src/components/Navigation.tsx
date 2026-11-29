@@ -70,7 +70,7 @@ export default function Navigation({ variant = "home", backHash }: NavigationPro
             <span className="relative flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-[#a8305f] via-[#d4567e] to-[#e88560] shadow-sm group-hover:shadow-md transition-shadow">
               <span className="text-sm font-black text-white tracking-tight">M</span>
             </span>
-            <span className="text-sm font-bold text-zinc-900 hidden sm:block">
+            <span className="text-sm font-bold text-zinc-900 hidden sm:block md:hidden lg:block">
               Munise<span className="text-zinc-500 font-normal ml-1.5">/ Portfolio</span>
             </span>
           </Link>

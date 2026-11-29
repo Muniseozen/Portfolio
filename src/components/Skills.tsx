@@ -126,7 +126,7 @@ export default function Skills() {
         >
           <h3 className="text-lg font-mono uppercase tracking-widest text-zinc-500">Certifications</h3>
         </motion.div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3">
           {certifications.map((c) => localize(c, locale)).map((cert, index) => (
             <motion.div
               key={cert.name}
@@ -134,11 +134,12 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "0px 0px -40px 0px" }}
               transition={{ duration: 0.4, delay: index * 0.08 }}
-              className="card-dark rounded-xl px-5 py-3 text-center"
+              // スマホは1列で 名前（左）と説明（右）を横に並べ、sm 以上は3列で中央そろえ
+              className="card-dark rounded-xl px-5 py-3 flex items-baseline justify-between gap-3 sm:block sm:text-center"
             >
-              <p className="text-sm font-medium text-zinc-900 leading-tight">{cert.name}</p>
+              <p className="text-sm font-medium text-zinc-900 leading-tight [word-break:auto-phrase]">{cert.name}</p>
               {cert.detail && (
-                <p className="text-xs text-zinc-500 mt-1">{cert.detail}</p>
+                <p className="text-xs text-zinc-500 sm:mt-1 shrink-0">{cert.detail}</p>
               )}
             </motion.div>
           ))}
