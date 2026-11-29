@@ -7,7 +7,7 @@ import LanguageToggle from "@/components/LanguageToggle";
 import { useLocale } from "@/i18n/LocaleContext";
 import { localePath, type Locale } from "@/i18n/messages";
 
-function buildNavLinks(homeHref: string, locale: Locale) {
+export function buildNavLinks(homeHref: string, locale: Locale) {
   return [
     { href: `${homeHref}#home`, label: "Home" },
     { href: `${homeHref}#about`, label: "About" },

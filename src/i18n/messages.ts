@@ -17,8 +17,7 @@ type Paragraph = Segment[];
 
 export type Messages = {
   hero: {
-    description: string;
-    ctaWorks: string;
+    avatarLabel: string;
   };
   about: {
     tagline: string;
@@ -78,9 +77,7 @@ export type Messages = {
 export const messages: Record<Locale, Messages> = {
   ja: {
     hero: {
-      description:
-        "アイデアを整理して、デザインして、動く形へ。\nUIデザインを軸に、iOSアプリやWebの実装、企画の整理まで関わっています。\n話して、つくって、試して。少しずつ形にしていくのが好きです。",
-      ctaWorks: "つくったものを見る",
+      avatarLabel: "アバター。マウスを動かすと目線が追いかけ、クリックすると手を振ります",
     },
     about: {
       tagline: "これまでのことと、ものづくりで大切にしていること。",
@@ -89,12 +86,12 @@ export const messages: Record<Locale, Messages> = {
         [
           { text: "はじめまして、" },
           { text: "Munise（むにせ）" },
-          { text: "です。" },
+          { text: "です。アイデアを整理して、デザインして、動く形にするところまで手がけています。" },
         ],
         [
           { text: "18歳で、大学進学のためにトルコから日本へ。テレビ制作の現場を経て、今は" },
-          { text: "UIデザインとフロントエンド" },
-          { text: "を軸に、ものづくりに取り組んでいます。" },
+          { text: "UIデザイン" },
+          { text: "を軸に、iOSアプリやWebの実装、企画の整理まで関わっています。" },
         ],
         [
           { text: "大切にしているのは、" },
@@ -103,7 +100,7 @@ export const messages: Record<Locale, Messages> = {
         ],
         [
           { text: "「やってみよう」と、まず動いてみるタイプ" },
-          { text: "です。関わる人の声を聞きながら、アイデアや課題、優先順位を整理し、プロジェクトを前に進めることも得意です。それぞれの得意を活かして、一緒に形にしていく時間が好きです。" },
+          { text: "です。話して、つくって、試して。関わる人の声を聞きながら、アイデアや課題、優先順位を整理し、プロジェクトを前に進めることも得意です。それぞれの得意を活かして、一緒に少しずつ形にしていく時間が好きです。" },
         ],
       ],
       valuesTitle: "大切にしていること",
@@ -186,9 +183,7 @@ export const messages: Record<Locale, Messages> = {
   },
   en: {
     hero: {
-      description:
-        "Organizing ideas, designing them, and turning them into something that works.\nWith UI design at the core, I work across iOS and web implementation and shaping the plan.\nTalk, build, test. I love bringing things to life step by step.",
-      ctaWorks: "See my work",
+      avatarLabel: "Avatar. Its eyes follow your mouse, and it waves when you click",
     },
     about: {
       tagline: "My story so far, and what I value in making things.",
@@ -197,12 +192,12 @@ export const messages: Record<Locale, Messages> = {
         [
           { text: "I'm " },
           { text: "Munise" },
-          { text: " — nice to meet you." },
+          { text: " — nice to meet you. I take ideas all the way from sorting them out and designing them to turning them into something that works." },
         ],
         [
-          { text: "I came to Japan from Turkey at 18 to go to university. After working in TV production, I now build things with a focus on " },
-          { text: "UI design and frontend" },
-          { text: "." },
+          { text: "I came to Japan from Turkey at 18 to go to university. After working in TV production, I now work with " },
+          { text: "UI design" },
+          { text: " at the core, across iOS and web implementation and shaping the plan." },
         ],
         [
           { text: "What I care about most is asking, " },
@@ -211,7 +206,7 @@ export const messages: Record<Locale, Messages> = {
         ],
         [
           { text: "I'm the type who says \"let's try it\" and gets moving first." },
-          { text: " I'm also good at listening to the people involved, sorting out ideas, issues, and priorities, and moving projects forward. I love the time spent bringing things to life together, with everyone making the most of their strengths." },
+          { text: " Talk, build, test. I'm also good at listening to the people involved, sorting out ideas, issues, and priorities, and moving projects forward. I love bringing things to life together step by step, with everyone making the most of their strengths." },
         ],
       ],
       valuesTitle: "What I value",
