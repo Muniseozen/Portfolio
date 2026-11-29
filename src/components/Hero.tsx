@@ -266,38 +266,41 @@ export default function Hero() {
 
       {/* 写真の上部に重ねる（名前・サブタイトル・自己紹介。アバターは右側。上にはメニューバー） */}
       <motion.div style={{ opacity }} className="absolute inset-x-0 top-0 z-10 px-6 pt-24 lg:pt-28 text-left pointer-events-none">
-        <div className="max-w-5xl mx-auto">
-          <h1 className="section-title text-5xl md:text-6xl lg:text-7xl font-black leading-[1.1] mb-5">
-            <span className="block text-zinc-900">
-              {line1.split("").map((char, i) => (
-                <motion.span key={`l1-${i}`} custom={i} variants={letterVariants} initial="hidden" animate="visible"
-                  style={{ display: "inline-block", whiteSpace: char === " " ? "pre" : undefined }}
-                >{char}</motion.span>
-              ))}
-            </span>
-            {" "}
-            <motion.span
-              className="block gradient-text pb-[0.15em] -mb-[0.15em]" // y の下が切れないよう、グラデーションの範囲だけ下に広げる（余白は変えない）
-              initial={{ opacity: 0, y: 50 }}
+        {/* 中の div は文字の幅に縮める（名前のグラデーションが広がりすぎないように） */}
+        <div className="max-w-5xl mx-auto flex flex-col items-start">
+          <div>
+            <h1 className="section-title text-5xl md:text-6xl lg:text-7xl font-black leading-[1.1] mb-5">
+              <span className="block text-zinc-900">
+                {line1.split("").map((char, i) => (
+                  <motion.span key={`l1-${i}`} custom={i} variants={letterVariants} initial="hidden" animate="visible"
+                    style={{ display: "inline-block", whiteSpace: char === " " ? "pre" : undefined }}
+                  >{char}</motion.span>
+                ))}
+              </span>
+              {" "}
+              <motion.span
+                className="block gradient-text pb-[0.15em] -mb-[0.15em]" // y の下が切れないよう、グラデーションの範囲だけ下に広げる（余白は変えない）
+                initial={{ opacity: 0, y: 50 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: line1.length * 0.04, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {line2[0]}<br />{line2[1]}
+              </motion.span>
+            </h1>
+
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 1 }} className="mb-5">
+              <span className="text-base md:text-lg font-mono text-zinc-500">{">"} DESIGNER &amp; DEVELOPER</span>
+            </motion.div>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: line1.length * 0.04, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.8, delay: 1.3 }}
+              className="text-sm md:text-base text-zinc-600 max-w-2xl leading-relaxed whitespace-pre-line [word-break:auto-phrase]"
             >
-              {line2[0]}<br />{line2[1]}
-            </motion.span>
-          </h1>
-
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 1 }} className="mb-5">
-            <span className="text-base md:text-lg font-mono text-zinc-500">{">"} DESIGNER &amp; DEVELOPER</span>
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.3 }}
-            className="text-sm md:text-base text-zinc-600 max-w-2xl leading-relaxed whitespace-pre-line [word-break:auto-phrase]"
-          >
-            {m.hero.intro}
-          </motion.p>
+              {m.hero.intro}
+            </motion.p>
+          </div>
         </div>
 
       </motion.div>
