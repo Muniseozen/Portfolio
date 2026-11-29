@@ -3,6 +3,7 @@ import { MotionConfig } from "framer-motion";
 import "../globals.css";
 import CustomCursor from "@/components/CustomCursor";
 import ScrollProgress from "@/components/ScrollProgress";
+import BackgroundMusic from "@/components/BackgroundMusic";
 import { LocaleProvider } from "@/i18n/LocaleContext";
 import type { Locale } from "@/i18n/messages";
 
@@ -44,6 +45,7 @@ export default function RootDocument({ locale, children }: { locale: Locale; chi
           <LocaleProvider locale={locale}>
             <CustomCursor />
             <ScrollProgress />
+            <BackgroundMusic />
             {children}
           </LocaleProvider>
         </MotionConfig>

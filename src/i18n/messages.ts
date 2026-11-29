@@ -17,6 +17,7 @@ type Paragraph = Segment[];
 
 export type Messages = {
   hero: {
+    intro: string;
     avatarLabel: string;
   };
   about: {
@@ -77,6 +78,7 @@ export type Messages = {
 export const messages: Record<Locale, Messages> = {
   ja: {
     hero: {
+      intro: "アイデアを整理して、デザインして、動く形へ。\nUIデザインを軸に、iOSアプリやWebの実装、企画の整理まで関わっています。\n話して、つくって、試して。少しずつ形にしていくのが好きです。",
       avatarLabel: "アバター。マウスを動かすと目線が追いかけ、クリックすると手を振ります",
     },
     about: {
@@ -183,6 +185,7 @@ export const messages: Record<Locale, Messages> = {
   },
   en: {
     hero: {
+      intro: "Organizing ideas, designing them, and turning them into something that works.\nWith UI design at the core, I work across iOS and web implementation and shaping the plan.\nTalk, build, test. I love bringing things to life step by step.",
       avatarLabel: "Avatar. Its eyes follow your mouse, and it waves when you click",
     },
     about: {

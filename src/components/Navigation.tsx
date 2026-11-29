@@ -4,10 +4,11 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import LanguageToggle from "@/components/LanguageToggle";
+import SoundToggle from "@/components/SoundToggle";
 import { useLocale } from "@/i18n/LocaleContext";
 import { localePath, type Locale } from "@/i18n/messages";
 
-export function buildNavLinks(homeHref: string, locale: Locale) {
+function buildNavLinks(homeHref: string, locale: Locale) {
   return [
     { href: `${homeHref}#home`, label: "Home" },
     { href: `${homeHref}#about`, label: "About" },
@@ -55,10 +56,7 @@ export default function Navigation({ variant = "home", backHash }: NavigationPro
   }, []);
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
+    <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
         isScrolled
           ? "bg-white/90 backdrop-blur-xl"
@@ -86,12 +84,18 @@ export default function Navigation({ variant = "home", backHash }: NavigationPro
                     <NavLink key={link.href} href={link.href} label={link.label} />
                   ))}
                 </div>
-                <LanguageToggle />
+                <div className="flex items-center gap-2">
+                  <SoundToggle />
+                  <LanguageToggle />
+                </div>
               </div>
 
               {/* Mobile: language toggle + hamburger */}
               <div className="md:hidden flex items-center gap-4">
-                <LanguageToggle />
+                <div className="flex items-center gap-2">
+                  <SoundToggle />
+                  <LanguageToggle />
+                </div>
                 <button onClick={() => setIsMobileOpen(!isMobileOpen)} className="flex flex-col gap-1.5 p-2" aria-label="Toggle menu">
                   <motion.span animate={isMobileOpen ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }} className="block w-6 h-0.5 bg-zinc-900" />
                   <motion.span animate={isMobileOpen ? { opacity: 0 } : { opacity: 1 }} className="block w-6 h-0.5 bg-zinc-900" />
@@ -134,6 +138,6 @@ export default function Navigation({ variant = "home", backHash }: NavigationPro
           )}
         </AnimatePresence>
       )}
-    </motion.nav>
+    </nav>
   );
 }

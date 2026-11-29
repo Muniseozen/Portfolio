@@ -27,6 +27,7 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row items-center gap-2 md:gap-6">
           <p className="text-sm text-zinc-500">&copy; {new Date().getFullYear()} Munise Haruyama. All rights reserved.</p>
           <p className="text-sm text-zinc-500">Built with Next.js & Tailwind CSS</p>
+          <p className="text-sm text-zinc-500">BGM by mangmaru (Pixabay)</p>
         </div>
       </div>
     </footer>
