@@ -54,7 +54,7 @@ AIが生成するUIは「統計的収束 (Distributional Convergence)」によ�
 - 現在の `body::before` メッシュグラデーション背景を維持し、深度を持たせる
 
 ## 保持するコンポーネント
-- `src/components/Contact.tsx` — フリーランス用のコンタクトフォーム。現在は未使用だが、将来使うため削除しないこと
+- `src/components/Contact.tsx` — フリーランス用のコンタクトフォーム（トップページで使用中）。削除しないこと
 
 ## Data
 - プロジェクトデータは `src/data/projects.ts` で一元管理
