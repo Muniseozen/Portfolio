@@ -24,6 +24,7 @@
   - 見出し: トップ / Career のセクション見出しは `section-title text-5xl md:text-6xl font-black` + `gradient-text`
   - 文字サイズは `text-xs` 以上（Hero の装飾モック内は例外）
   - 本文（説明文・箇条書き・カードの文章）は `zinc-600`、サブタイトル・タグ・ラベル・キャプションなど補助の文字は `zinc-500`。読ませる文字は `zinc-500` 以上の濃さ、小さいアクセント文字は wine `#a8305f`（`zinc-300/400`・wine-light・rose はコントラスト不足のため文字に使わない。装飾・アイコンは可）
+  - 例外：How I Work の 01〜05 のような装飾の大きな番号は、タイトルより目立たないよう薄くてよい（`aria-hidden` にし、意味は見出しや本文で伝える）
   - タグ: `rounded-full font-mono`。小 `px-2 py-0.5 text-xs`（カード内。My Works・Skills・Career）／大 `px-3 py-1 text-sm`（詳細ページのタイトル下だけ）
   - 角丸: グリッド・リストで繰り返すカードは `rounded-xl`、単独のパネルは `rounded-2xl`
   - クリックできる画像は `<button type="button">` にする。閉じるボタンなどアイコンだけのボタンには `aria-label`。装飾（NumberRain・Marquee）は `aria-hidden`
