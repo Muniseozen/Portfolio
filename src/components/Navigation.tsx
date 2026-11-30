@@ -10,7 +10,6 @@ import { localePath, type Locale } from "@/i18n/messages";
 
 function buildNavLinks(homeHref: string, locale: Locale) {
   return [
-    { href: `${homeHref}#home`, label: "Home" },
     { href: `${homeHref}#about`, label: "About" },
     { href: `${homeHref}#skills`, label: "Skills" },
     { href: localePath(locale, "/career"), label: "Career" },

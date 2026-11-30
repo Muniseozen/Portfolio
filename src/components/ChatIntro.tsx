@@ -2,11 +2,13 @@
 
 import { Fragment, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 
 type Paragraph = { text: string }[];
 
 const TYPING_MS = 700; // 「…」を出しておく時間
+const PROMPT_DELAY_MS = 500; // 返信のあと、入力欄に「もっと経歴を聞かせて！」が入るまで
 
 // 吹き出しの下の角から出る、iMessage のような丸いしっぽ（色は currentColor）
 function Tail({ side, className = "" }: { side: "left" | "right"; className?: string }) {
@@ -23,15 +25,16 @@ function Tail({ side, className = "" }: { side: "left" | "right"; className?: st
 
 /**
  * 自己紹介を、メッセージアプリの画面の中のチャットとして見せる（Hero の「Hi!」の吹き出しの続き）
- * 見る人の質問 → 「…」→ Munise の返信（1つの長いメッセージ）の順に出す。「視差効果を減らす」設定のときは最初から全部出す
+ * 見る人の質問 → 「…」→ Munise の返信（1つの長いメッセージ）→ 入力欄に次の質問（キャリアページへのリンク）が入る の順に出す。「視差効果を減らす」設定のときは最初から全部出す
  * 返信は出る前から場所だけ取っておき、出たときに画面の高さが変わらないようにする
  */
-export default function ChatIntro({ question, paragraphs }: { question: string; paragraphs: Paragraph[] }) {
+export default function ChatIntro({ question, paragraphs, careerLink }: { question: string; paragraphs: Paragraph[]; careerLink: { href: string; prompt: string } }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -120px 0px" });
   const reduced = useReducedMotion();
   const [replied, setReplied] = useState(false);
   const [typing, setTyping] = useState(false);
+  const [prompted, setPrompted] = useState(false);
 
   // 質問が出てから少しして「…」、そのあと返信
   useEffect(() => {
@@ -44,7 +47,15 @@ export default function ChatIntro({ question, paragraphs }: { question: string; 
     return () => clearTimeout(t);
   }, [inView, reduced, replied, typing]);
 
+  // 返信が出てから少しして、入力欄に次の質問が入る
+  useEffect(() => {
+    if (!replied || prompted) return;
+    const t = window.setTimeout(() => setPrompted(true), PROMPT_DELAY_MS);
+    return () => clearTimeout(t);
+  }, [replied, prompted]);
+
   const showReply = reduced || replied;
+  const showPrompt = reduced || prompted;
   const asked = reduced || inView;
 
   return (
@@ -63,18 +74,17 @@ export default function ChatIntro({ question, paragraphs }: { question: string; 
 
       {/* メッセージ */}
       <div className="px-4 py-3 bg-[#f8efeb] flex flex-col gap-1">
-        {/* 見る人からの質問（右・ブランドカラー）。下に既読 */}
+        {/* 見る人からの質問（右・淡いピンク）。ワイン色の目立つ要素は送信ボタンだけにして、押せるものと区別する */}
         <motion.div
           initial={false}
           animate={asked ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
           transition={{ duration: 0.3 }}
-          className="self-end max-w-[80%] flex flex-col items-end mb-2"
+          className="self-end max-w-[80%] mb-1"
         >
-          <p className="relative rounded-[20px] bg-gradient-to-br from-[#a8305f] to-[#d4567e] px-4 py-2.5 text-sm text-white leading-relaxed">
+          <p className="relative rounded-[20px] bg-[#f0d6df] px-4 py-2.5 text-sm text-zinc-900 leading-relaxed">
             {question}
-            <Tail side="right" className="text-[#c84a76]" />
+            <Tail side="right" className="text-[#f0d6df]" />
           </p>
-          <span className="text-xs text-zinc-500 mt-0.5 mr-1">Read</span>
         </motion.div>
 
         {/* Munise の返信（左・白）。段落は分けず、1つの長いメッセージにする */}
@@ -118,15 +128,29 @@ export default function ChatIntro({ question, paragraphs }: { question: string; 
         </div>
       </div>
 
-      {/* 入力欄（飾り） */}
-      <div aria-hidden className="flex items-center gap-2 px-4 py-2 bg-white/80 border-t border-black/5">
-        <div className="flex-1 rounded-full bg-[#f8efeb] px-4 py-1.5 text-sm text-zinc-500">Message</div>
-        <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#a8305f] to-[#e88560] flex items-center justify-center">
-          <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+      {/* 入力欄がキャリアページへのリンク。返信のあとに「もっと経歴を聞かせて！」が入り、送信ボタンを押すと /career へ */}
+      <Link
+        href={careerLink.href}
+        aria-label={careerLink.prompt}
+        className="group flex items-center gap-2 px-4 py-2 bg-white/80 border-t border-black/5"
+      >
+        <span className="flex-1 rounded-full bg-[#f8efeb] px-4 py-1.5 text-sm">
+          {showPrompt ? (
+            <span className="text-zinc-900">
+              {careerLink.prompt}
+              {!reduced && <span aria-hidden className="animate-caret inline-block w-px h-4 -mb-0.5 ml-0.5 bg-[#a8305f]" />}
+            </span>
+          ) : (
+            <span className="text-zinc-500">Message</span>
+          )}
+        </span>
+        {/* 送信ボタン：丸なし・ワイン色の紙飛行機。ホバーで右上へ少し飛び、押すと少し縮む */}
+        <span aria-hidden className="w-8 h-8 flex items-center justify-center text-[#a8305f] group-active:scale-90 transition-transform duration-150 ease-out">
+          <svg className="w-5 h-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 ease-out" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7z" />
           </svg>
         </span>
-      </div>
+      </Link>
     </div>
   );
 }

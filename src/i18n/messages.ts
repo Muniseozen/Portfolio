@@ -23,7 +23,7 @@ export type Messages = {
   about: {
     chatQuestion: string;
     selfIntroParagraphs: Paragraph[];
-    careerLinkDescription: string;
+    careerPrompt: string;
   };
   skills: {
     tagline: string;
@@ -75,27 +75,19 @@ export type Messages = {
 export const messages: Record<Locale, Messages> = {
   ja: {
     hero: {
-      intro: "アイデアを整理して、デザインして、動く形へ。\n話して、つくって、試して、もっと良い形へ。",
+      intro: "アイデアを、使いやすさに。デザインを、動くプロダクトに。\nユーザー視点と開発視点の両方から、より良い体験を設計します。",
       avatarLabel: "アバター。マウスを動かすと目線が追いかけ、クリックすると手を振ります",
     },
     about: {
       chatQuestion: "はじめまして！自己紹介をお願いできますか？",
       selfIntroParagraphs: [
         [{ text: "はじめまして、Munise（むにせ）です。" }],
-        [
-          { text: "18歳で、大学進学のためにトルコから日本へ。テレビ制作の現場を経て、今は" },
-          { text: "UIデザイン" },
-          { text: "を軸に、iOSアプリやWebの実装、企画の整理まで関わっています。" },
-        ],
-        [
-          { text: "大切にしているのは、" },
-          { text: "「どうすれば、もっと伝わるだろう？」" },
-          { text: "と考えること。ユーザーや競合をリサーチして、本当に必要なものから考えます。使う人が迷わず、開発する人も実装しやすい設計を目指しています。" },
-        ],
-        [{ text: "「やってみよう」と、まず動いてみるタイプです。まず形にして、そこから磨いていく実行力が強みです。関わる人とのコミュニケーションでは、言葉の裏にある意図までくみ取って、認識のズレを防ぎます。" }],
-        [{ text: "変化に合わせて学び続けて、成長していきたいと思っています。それぞれの得意を活かして、一緒に形にしていく時間が好きです。" }],
+        [{ text: "18歳のときに大学進学をきっかけにトルコから来日しました。テレビ制作の仕事を経てIT業界に入り、現在はUI/UXデザインを軸に、WebやiOSアプリの設計・開発に携わっています。" }],
+        [{ text: "私の強みは、デザインと開発の両方の視点を持っていることです。ユーザーの課題やサービスの目的を整理し、使いやすさと実装のしやすさを考慮したデザインを心がけています。" }],
+        [{ text: "新しいアイデアを考えることはもちろん、実際に形にすることも好きです。企画や要件整理からデザイン、実装まで、チームと連携しながらプロダクトづくりに取り組んできました。" }],
+        [{ text: "好奇心を大切にしながら、新しい技術やデザインにも積極的に挑戦しています。" }],
       ],
-      careerLinkDescription: "4年間の成長軌跡。",
+      careerPrompt: "もっと経歴を聞かせて！",
     },
     skills: {
       tagline: "できることと、普段使っているツール。",
@@ -156,27 +148,19 @@ export const messages: Record<Locale, Messages> = {
   },
   en: {
     hero: {
-      intro: "Organizing ideas, designing them, and turning them into something that works.\nTalk, build, test, and make it better.",
+      intro: "Ideas into ease of use. Designs into working products.\nI design better experiences from both the user's and the developer's point of view.",
       avatarLabel: "Avatar. Its eyes follow your mouse, and it waves when you click",
     },
     about: {
       chatQuestion: "Hi! Could you tell me a bit about yourself?",
       selfIntroParagraphs: [
-        [{ text: "Hi, I'm Munise — nice to meet you." }],
-        [
-          { text: "I came to Japan from Turkey at 18 to go to university. After working in TV production, I now work with " },
-          { text: "UI design" },
-          { text: " at the core, across iOS and web implementation and shaping the plan." },
-        ],
-        [
-          { text: "What I care about most is asking, " },
-          { text: "\"How can this come across even better?\"" },
-          { text: " I research users and competitors and start from what's truly needed. I aim for designs that users can navigate without getting lost and that developers can build easily." },
-        ],
-        [{ text: "I'm the type who says \"let's try it\" and gets moving. My strength is execution: building something real first, then refining it. When working with people, I read the intent behind their words to keep everyone aligned." }],
-        [{ text: "I want to keep learning and growing as things change. I love the time spent bringing things to life together, with everyone making the most of their strengths." }],
+        [{ text: "Hi, I'm Munise." }],
+        [{ text: "I moved to Japan from Turkey at 18 to attend university. After working in TV production, I moved into IT, and today I design and build web and iOS apps with UI/UX design at the core." }],
+        [{ text: "My strength is seeing things from both the design and the development side. I clarify users' problems and the purpose of the service, and aim for designs that are easy to use and easy to build." }],
+        [{ text: "I love coming up with new ideas, and I love actually bringing them to life too. From planning and organizing requirements to design and implementation, I've built products in close collaboration with my team." }],
+        [{ text: "Guided by curiosity, I keep taking on new technologies and design challenges." }],
       ],
-      careerLinkDescription: "A four-year journey of growth.",
+      careerPrompt: "Tell me more about your career!",
     },
     skills: {
       tagline: "What I can do, and the tools I use every day.",
