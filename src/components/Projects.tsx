@@ -102,7 +102,7 @@ function SectionHeader({ num, title, delay = 0 }: { num: string; title: string; 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -150px 0px" }}
       transition={{ duration: 0.5, delay }}
-      className="flex items-center gap-4 mb-6"
+      className="flex items-center gap-4 mb-4"
     >
       <h3 className="text-lg font-mono uppercase tracking-widest text-zinc-500 flex items-baseline gap-3 shrink-0">
         <span>{num}</span>
@@ -119,7 +119,7 @@ export default function Projects() {
   const { m, locale } = useLocale();
 
   return (
-    <section id="projects" className="py-8 px-6">
+    <section id="projects" className="py-6 px-6">
       <div className="max-w-5xl mx-auto">
         {/* Section title */}
         <motion.div
@@ -138,7 +138,7 @@ export default function Projects() {
         </motion.div>
 
         {groups.map((group) => (
-          <div key={group.type} className="mb-12">
+          <div key={group.type} className="mb-8">
             <SectionHeader num={group.num} title={group.title} />
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
               {projects

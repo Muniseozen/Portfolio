@@ -318,6 +318,53 @@ export const projects: Project[] = [
     },
   },
   {
+    id: 9,
+    slug: "portfolio",
+    title: "ポートフォリオサイト",
+    subtitle: "Web / Design & Development",
+    description:
+      "このポートフォリオサイトです。企画からデザイン、実装まで一人で手がけました。一番のポイントは、マウスの動きに反応する自分のアバターです。",
+    longDescription:
+      "このポートフォリオサイトです。企画からデザイン、実装まで一人で手がけました。一番のポイントは、トップに置いた自分のアバターです。マウスを動かすと顔と目線が追いかけ、クリックすると手を振ります。\n\nアバターは2段階で作りました。まず Nano Banana で自分をもとにしたアバターの画像を作り、次に Kling AI でその画像を動かしました。上・下・左・右・斜めと正面の9方向それぞれに個別のプロンプトを書いてアニメーションを作成し、サイトでは動画をコマに分けて、マウスの位置に合わせて切り替えています。\n\nKling AI は、プロンプトが正しくないと思ったとおりに動いてくれません。顔の向きや目線、動きの大きさが合うまで、プロンプトを書き直して何度も試しました。\n\n音にもこだわりました。私は音楽を聴きながら作業するのが好きなので、背景に小さく BGM を流しています。さらに、アバターが本当にそこで作業しているように感じてもらえるよう、キーボードを打つ手が動いているあいだだけタイピング音が鳴り、画面のコードも書き進むようにしました。\n\nサイトは Next.js（App Router）と Tailwind CSS で作り、Framer Motion で動きをつけました。日本語と英語の2言語に対応し、スマホでも見やすいレイアウトと、「視差効果を減らす」設定への対応も行っています。",
+    role: "企画・デザイン・実装",
+    tech: ["UI/UX Design", "Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Nano Banana", "Kling AI"],
+    gradient: "from-[#a8305f] via-[#d4567e] to-[#e88560]",
+    emoji: "&#x1F4BB;",
+    thumbnail: "/images/projects/portfolio-thumbnail.webp",
+    preview: "/images/projects/portfolio-preview.webp",
+    previewSp: { src: "/images/projects/portfolio-sp.webp", width: 375, height: 9344 },
+    designProcess: "/images/projects/portfolio-avatar-process.webp", // アバターの作り方（Nano Banana の画像 → Kling AI の9方向）
+    duration: "2026.2 —",
+    team: "",
+    status: "In Progress",
+    category: "personal",
+    type: "web",
+    roleBreakdown: [
+      { title: "Planning & Structure", tasks: ["「仕事場をのぞいてもらう」というサイトのテーマを決める", "トップ → About → Skills → My Works → How I Work → Contact の流れと情報設計", "フリーランスの依頼につながるように、見る人が迷わない導線を設計"] },
+      { title: "Avatar", tasks: ["Nano Banana で、自分をもとにしたアバター画像を作成", "Kling AI で9方向・待機・手を振る動きのアニメーションを作成（方向ごとにプロンプトを書き分けて何度も調整）", "動画をコマに分けて背景を切り抜き、PC 用（高画質）とスマホ用（軽量）の画像に書き出し", "マウスの位置で顔と目線を切り替え、クリックで手を振って吹き出しでひとこと話す動きを実装"] },
+      { title: "Design", tasks: ["ワイン・ローズを軸にしたブランドカラーとタイポグラフィの設計", "自己紹介を社員証とチャット画面で見せる About のデザイン", "机・本・コーヒーカップを置いたオフィスの背景画像の制作", "PC・タブレット・スマホそれぞれのレイアウト調整"] },
+      { title: "Development", tasks: ["Next.js（App Router）・TypeScript・Tailwind CSS での実装", "Framer Motion でのアニメーション（スクロールに合わせた表示・ホバーなど）", "アバターの手の動きに合わせたタイピング音と、フェードイン・アウトする BGM", "日本語・英語の2言語対応と、「視差効果を減らす」設定への対応"] },
+    ],
+    challenges: [],
+    en: {
+      title: "Portfolio Website",
+      subtitle: "Web / Design & Development",
+      description:
+        "This portfolio website. I handled everything myself, from planning to design and implementation. The highlight is my own avatar, which reacts to your mouse.",
+      longDescription:
+        "This portfolio website. I handled everything myself, from planning to design and implementation. The highlight is my own avatar at the top of the page: its face and eyes follow your mouse, and it waves when you click.\n\nI made the avatar in two steps. First, I created an avatar image based on myself with Nano Banana. Then I brought it to life with Kling AI, writing a separate prompt for each of nine directions (up, down, left, right, the diagonals, and straight ahead). On the site, the videos are split into frames that switch according to where your mouse is.\n\nKling AI doesn't move the way you want unless the prompt is just right. I rewrote the prompts and tried again many times until the face direction, gaze, and amount of movement looked right.\n\nI also paid attention to sound. I like listening to music while I work, so quiet background music plays on the site. And to make it feel as if the avatar is really working there, a typing sound plays only while its hands are moving on the keyboard, and the code on the floating screen is typed out along with it.\n\nThe site is built with Next.js (App Router) and Tailwind CSS, with motion from Framer Motion. It supports Japanese and English, works well on smartphones, and respects the \"reduce motion\" setting.",
+
+      role: "Planning, Design & Development",
+      roleBreakdown: [
+        { title: "Planning & Structure", tasks: ["Setting the site's theme: \"a peek into my workspace\"", "Information design and the flow: Top → About → Skills → My Works → How I Work → Contact", "Clear paths that lead visitors toward freelance inquiries"] },
+        { title: "Avatar", tasks: ["Creating an avatar image based on myself with Nano Banana", "Animating nine directions, idle, and waving with Kling AI (a separate prompt for each, refined many times)", "Splitting the videos into frames, removing the background, and exporting high-quality (desktop) and lightweight (mobile) images", "Switching the face and gaze with the mouse position, plus a wave and a short speech bubble on click"] },
+        { title: "Design", tasks: ["Brand colors (wine and rose) and typography", "An About section shown as an ID badge and a chat screen", "Creating the office background with a desk, books, and a coffee cup", "Layouts tuned for desktop, tablet, and smartphone"] },
+        { title: "Development", tasks: ["Implementation with Next.js (App Router), TypeScript, and Tailwind CSS", "Animation with Framer Motion (scroll reveals, hovers, and more)", "A typing sound synced to the avatar's hands, and background music that fades in and out", "Japanese/English support and respect for the \"reduce motion\" setting"] },
+      ],
+      challenges: [],
+    },
+  },
+  {
     id: 4,
     slug: "hr-matching-platform",
     title: "人材マッチングプラットフォーム",

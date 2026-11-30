@@ -14,7 +14,7 @@ export default function Process() {
   const steps = m.process.steps;
 
   return (
-    <section id="process" className="py-8 px-6">
+    <section id="process" className="py-6 px-6">
       <div className="max-w-5xl mx-auto">
         {/* Section title */}
         <motion.div

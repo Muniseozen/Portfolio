@@ -51,7 +51,7 @@ export default function About() {
   const { m, locale } = useLocale();
 
   return (
-    <section id="about" className="pt-16 pb-8 px-6 relative overflow-hidden">
+    <section id="about" className="pt-16 pb-6 px-6 relative overflow-hidden">
       <div className="max-w-5xl mx-auto relative z-10">
         {/* PC は左に社員証、右に自己紹介のチャット（最後にキャリアへのリンク）。スマホは 社員証 → チャット の順 */}
         <div className="grid lg:grid-cols-[282px_1fr] gap-x-10 items-start">

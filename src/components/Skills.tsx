@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { certifications } from "@/data/career";
+import NumberRain from "@/components/NumberRain";
 import { useLocale } from "@/i18n/LocaleContext";
 import { localize } from "@/i18n/messages";
 
@@ -58,8 +59,10 @@ export default function Skills() {
   const { m, locale } = useLocale();
 
   return (
-    <section id="skills" className="py-8 px-6">
-      <div className="max-w-5xl mx-auto">
+    <section id="skills" className="py-6 px-6 relative overflow-hidden">
+      {/* 背景に流れる数字（Career と同じ） */}
+      <NumberRain />
+      <div className="max-w-5xl mx-auto relative z-10">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "0px 0px -40px 0px" }} transition={{ duration: 0.6 }} className="mb-8">
           <h2 className="section-title text-5xl md:text-6xl font-black mb-2 pr-2"><span className="gradient-text">Skills</span></h2>
           <p className="text-zinc-500 text-base max-w-xl mt-2">{m.skills.tagline}</p>

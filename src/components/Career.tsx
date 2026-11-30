@@ -249,7 +249,7 @@ export default function Career() {
   const items = careerProjects.map((p) => localize(p, locale));
 
   return (
-    <section id="career" className="py-8 px-6 relative overflow-hidden">
+    <section id="career" className="py-6 px-6 relative overflow-hidden">
       <NumberRain />
       <div className="max-w-5xl mx-auto relative z-10">
         {/* Header */}
