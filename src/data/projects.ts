@@ -179,9 +179,9 @@ export const projects: Project[] = [
     title: "内定者向けLP制作",
     subtitle: "LP / UI/UX Design / Planning",
     description:
-      "内定者向けLPの企画・構成・コピーライティング・デザインを全て担当しました。ターゲットに響く情報設計で仕上げました。",
+      "内定者に「この会社に入りたい」と思ってもらうためのLPです。お祝いの気持ちと入社後のイメージが伝わるよう、企画・構成・コピー・デザインをすべて担当しました。",
     longDescription:
-      "内定者向けの情報発信を目的としたランディングページを企画からデザインまで一人で担当しました。LPの構成設計、キャッチコピー・文章の作成、ビジュアルデザインまで全て自分で考え、Canvaで制作しました。内定者が知りたい情報を整理し、直感的に伝わるレイアウトに仕上げています。",
+      "内定が決まった方に「この会社で働きたい」と思ってもらうためのランディングページです。ファーストビューでは社員の写真に「未経験からのITデビュー！」のコピーを重ね、すぐ下に「内定おめでとうございます」のメッセージを大きく置きました。最初にお祝いの気持ちが伝わるよう、ゴールドとベージュを基調にした温かいトーンでまとめています。\n\n会社の魅力は、研修制度・カウンセリング・社内託児所・資格取得支援の4つに絞り、写真を添えて紹介しました。先輩社員の声では、未経験から入社した2名の成長の道のりを一言の見出しとともに載せ、自分の数年後を想像できるようにしています。入社後の1か月研修は、週ごとのテーマと内容を研修中の写真とあわせて具体的に示し、入社までの4つのステップとよくある質問で、入社前の不安に先回りして答えています。\n\nUI/UXの面では、長いページでも迷わず読めることを大切にしました。ヘッダーのメニューから各セクションへ直接移動でき、知りたい情報にすぐたどり着けます。魅力・研修・先輩社員の声は写真・見出し・本文の同じ型でそろえ、流し読みでも比べやすくしました。ページの最後には問い合わせボタンを置き、読み終えたあとの次の行動につなげています。",
     role: "企画・UI/UXデザイン",
     tech: ["UI/UX Design", "Canva"],
     gradient: "from-[#a83660] via-[#b84468] to-[#c2456e]",
@@ -195,21 +195,21 @@ export const projects: Project[] = [
     category: "work",
     type: "web",
     roleBreakdown: [
-      { title: "Planning & Structure", tasks: ["LPの全体構成・情報設計", "キャッチコピー・文章の作成"] },
-      { title: "Design", tasks: ["Canvaでのビジュアルデザイン・制作", "ターゲットに合わせたトーン設計"] },
+      { title: "Planning & Structure", tasks: ["内定者が抱く不安と、知りたいことの整理", "LP全体の構成・情報設計", "キャッチコピー・文章の作成"] },
+      { title: "Design", tasks: ["お祝いの気持ちが伝わる、ゴールドとベージュの温かいトーン設計", "写真・見出し・本文の型をそろえ、各セクションへ直接移動できる画面設計", "Canvaでのビジュアル制作"] },
     ],
     challenges: [],
     en: {
       title: "Landing Page for Incoming Hires",
       subtitle: "LP / UI/UX Design / Planning",
       description:
-        "Handled planning, structure, copywriting, and design of a landing page for incoming hires, built around the information they want to know.",
+        "An LP that makes incoming hires think, \"I want to join this company.\" I handled planning, structure, copy, and design so that it conveys both congratulations and a clear picture of life after joining.",
       longDescription:
-        "I took a landing page for incoming hires from planning to design on my own. I designed the structure, wrote the headlines and copy, and created the visuals in Canva. I organized the information new hires want to know into a layout that communicates intuitively.",
+        "A landing page that makes people who have just received an offer think, \"I want to work here.\" The first view places the headline \"Your IT debut, starting from zero experience!\" over a photo of an employee, with a large \"Congratulations on your offer\" message right below. To make the congratulations come through first, the page uses a warm tone based on gold and beige.\n\nThe company's appeal is narrowed down to four points (training, counseling, an on-site daycare, and certification support), each shown with a photo. The employee stories follow two people who joined with no IT experience, each led by a one-line headline, so readers can picture themselves a few years from now. The one-month training is laid out week by week, with each week's themes and content shown alongside photos from the training, and the four steps to joining plus a FAQ answer common worries before they come up.\n\nOn the UI/UX side, I focused on keeping a long page easy to navigate. The header menu jumps straight to each section, so readers reach what they want quickly. The appeal points, training weeks, and employee stories share the same pattern of photo, heading, and text, which makes them easy to skim and compare. A contact button at the end gives readers a clear next action.",
       role: "Planning / UI/UX Design",
       roleBreakdown: [
-        { title: "Planning & Structure", tasks: ["Overall LP structure and information architecture", "Headlines and copywriting"] },
-        { title: "Design", tasks: ["Visual design and production in Canva", "Tone design tailored to the target audience"] },
+        { title: "Planning & Structure", tasks: ["Sorting out incoming hires' worries and what they want to know", "Overall LP structure and information architecture", "Headlines and copywriting"] },
+        { title: "Design", tasks: ["A warm gold-and-beige tone that conveys congratulations", "A consistent photo-heading-text pattern, with menu links that jump straight to each section", "Visual production in Canva"] },
       ],
       challenges: [],
     },
