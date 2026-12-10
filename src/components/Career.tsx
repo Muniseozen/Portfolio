@@ -42,7 +42,7 @@ function ItemText({ item }: { item: CareerItem }) {
   return (
     <Link
       href={localePath(locale, item.href)}
-      className="underline decoration-[#a8305f]/30 underline-offset-4 transition-colors duration-200 hover:text-[#a8305f] hover:decoration-[#a8305f]"
+      className="transition-colors duration-200 hover:text-[#a8305f]"
     >
       {item.text}
       <span aria-hidden className="ml-1 text-[#a8305f]">→</span>
@@ -281,7 +281,7 @@ export default function Career() {
         </motion.div>
 
         {/* Desktop Timeline */}
-        <div className="hidden md:block max-w-4xl mx-auto">
+        <div className="hidden md:block">
           {items.map((project, index) => (
             <DesktopTimelineItem
               key={project.period}

@@ -76,6 +76,8 @@ export default function ProjectDetailContent({ slug }: { slug: string }) {
   const [lightbox, setLightbox] = useState<string | null>(null);
   // 縦長の記事画像はスマホ枠なしで大きく表示する（中をスクロールして読む）
   const [screenView, setScreenView] = useState<{ src: string; alt: string; width: number; height: number } | null>(null);
+  // デザインシステムの PDF を大きく表示する
+  const [docView, setDocView] = useState(false);
 
   const metaItems = [
     { label: "Role", value: project.role },
@@ -408,62 +410,37 @@ export default function ProjectDetailContent({ slug }: { slug: string }) {
         </section>
       )}
 
-      {/* Before → After */}
+      {/* Challenges: 課題と、それをどう解決したか */}
       {project.challenges.length > 0 && (
         <section className="py-6 px-6">
           <div className="max-w-5xl mx-auto">
             <FadeIn>
               <h2 className="section-title text-2xl md:text-3xl font-black mb-5">
-                <span className="text-zinc-900">Before</span> <span className="gradient-text">→ After</span>
+                <span className="gradient-text">Challenges</span>
               </h2>
             </FadeIn>
-            <div className="flex flex-col gap-4">
-              {project.challenges.map((item, index) => (
-                <FadeIn key={index} delay={index * 0.1}>
-                  <div className="card-dark rounded-xl p-5 md:p-6">
-                    <div className="grid md:grid-cols-2 gap-4 items-start">
-                      <div className="flex gap-3">
-                        <div className="flex-shrink-0 w-8 h-8 rounded-full bg-zinc-200 flex items-center justify-center">
-                          <span className="text-sm text-zinc-500 font-bold">B</span>
-                        </div>
-                        <p className="text-sm text-zinc-600 leading-relaxed pt-1">
-                          {item.problem}
-                        </p>
-                      </div>
-                      <div className="flex gap-3">
-                        <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-[#a8305f] to-[#e88560] flex items-center justify-center">
-                          <span className="text-sm text-white font-bold">A</span>
-                        </div>
-                        <p className="text-sm text-zinc-900 leading-relaxed pt-1">
-                          {item.solution}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </FadeIn>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Design Process */}
-      {project.designProcess && (
-        <section className="py-6 px-6">
-          <div className="max-w-5xl mx-auto">
+            {/* 箱にせず細い線で区切る。課題は細く、解決は太くして強弱で見せる */}
             <FadeIn>
-              <h2 className="section-title text-2xl md:text-3xl font-black mb-5">
-                <span className="gradient-text">Design Process</span>
-              </h2>
-              <button type="button" className="block w-full rounded-2xl overflow-hidden card-clickable cursor-pointer" onClick={() => setLightbox(project.designProcess!)}>
-                <Image
-                  src={project.designProcess}
-                  alt={`${project.title} - Design Process`}
-                  width={1920}
-                  height={1080}
-                  className="w-full h-auto"
-                />
-              </button>
+              <ol className="border-y border-black/[0.08] divide-y divide-black/[0.08]">
+                {project.challenges.map((item, index) => (
+                  <li key={index} className="py-5 grid grid-cols-[2.5rem_1fr] gap-x-2">
+                    <span className="text-sm font-mono text-[#a8305f] pt-0.5">{String(index + 1).padStart(2, "0")}</span>
+                    <div>
+                      <p className="text-sm font-light text-zinc-600 leading-relaxed">
+                        <span className="sr-only">{m.projects.challengeLabel}: </span>
+                        {item.problem}
+                      </p>
+                      <p className="mt-2 text-base font-bold text-zinc-900 leading-relaxed flex gap-2">
+                        <span aria-hidden className="text-[#a8305f]">→</span>
+                        <span>
+                          <span className="sr-only">{m.projects.solutionLabel}: </span>
+                          {item.solution}
+                        </span>
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </FadeIn>
           </div>
         </section>
@@ -492,74 +469,36 @@ export default function ProjectDetailContent({ slug }: { slug: string }) {
         </section>
       )}
 
-      {/* Design System（Prototype なし）: 上部だけ見せ、タップで全体を拡大 */}
-      {project.designSystem && !project.prototype && (
+      {/* Design System（画像）: PDF のときと同じ枠で、中をスクロールして見せ、タップで全体を拡大 */}
+      {project.designSystem && (
         <section className="py-6 px-6">
           <div className="max-w-5xl mx-auto">
             <FadeIn>
               <h2 className="section-title text-2xl md:text-3xl font-black mb-5">
                 <span className="gradient-text">Design System</span>
               </h2>
-              <button
-                type="button"
-                onClick={() => setScreenView({ src: project.designSystem!, alt: `${project.title} - Design System`, width: 1920, height: 1080 })}
-                className="relative block w-full h-[480px] overflow-hidden rounded-2xl card-clickable cursor-zoom-in"
-              >
-                <Image
-                  src={project.designSystem}
-                  alt={`${project.title} - Design System`}
-                  width={1920}
-                  height={1080}
-                  className="w-full h-auto"
-                />
-                <span aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white to-transparent" />
-                <span className="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-zinc-900/80 px-4 py-1.5 text-sm text-white">
+              <div className="relative">
+                <div
+                  onClick={() => setScreenView({ src: project.designSystem!, alt: `${project.title} - Design System`, width: 1920, height: 1080 })}
+                  className="max-h-[400px] md:max-h-[min(480px,calc(100svh-200px))] overflow-y-auto rounded-2xl border border-black/[0.06] shadow-sm bg-[#f5f0ee] p-3 md:p-5 cursor-zoom-in"
+                >
+                  <Image
+                    src={project.designSystem}
+                    alt={`${project.title} - Design System`}
+                    width={1920}
+                    height={1080}
+                    className="w-full h-auto rounded-lg shadow-sm"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setScreenView({ src: project.designSystem!, alt: `${project.title} - Design System`, width: 1920, height: 1080 })}
+                  className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-zinc-900/80 px-4 py-1.5 text-sm text-white"
+                >
                   {m.projects.viewAll}
-                </span>
-              </button>
+                </button>
+              </div>
             </FadeIn>
-          </div>
-        </section>
-      )}
-
-      {/* Design System & Prototype - 横並び */}
-      {project.prototype && (
-        <section className="py-6 px-6">
-          <div className="max-w-5xl mx-auto">
-            <div className="grid md:grid-cols-[7fr_3fr] gap-6 items-start">
-              {project.designSystem && (
-                <FadeIn>
-                  <h2 className="section-title text-2xl md:text-3xl font-black mb-5">
-                    <span className="gradient-text">Design System</span>
-                  </h2>
-                  <button type="button" className="block w-full rounded-2xl overflow-hidden card-clickable cursor-pointer" onClick={() => setLightbox(project.designSystem!)}>
-                    <Image
-                      src={project.designSystem}
-                      alt={`${project.title} - Design System`}
-                      width={1920}
-                      height={1080}
-                      className="w-full h-auto"
-                    />
-                  </button>
-                </FadeIn>
-              )}
-              {project.prototype && (
-                <FadeIn delay={0.1}>
-                  <h2 className="section-title text-2xl md:text-3xl font-black mb-5">
-                    <span className="gradient-text">Prototype</span>
-                  </h2>
-                  <button type="button" className="block w-full rounded-2xl overflow-hidden card-clickable cursor-pointer" onClick={() => setLightbox(project.prototype!)}>
-                    <Image
-                      src={project.prototype}
-                      alt={`${project.title} - Prototype`}
-                      width={1920}
-                      height={1080}
-                      className="w-full h-auto"
-                    />
-                  </button>
-                </FadeIn>
-              )}
-            </div>
           </div>
         </section>
       )}
@@ -572,8 +511,17 @@ export default function ProjectDetailContent({ slug }: { slug: string }) {
               <h2 className="section-title text-2xl md:text-3xl font-black mb-5">
                 <span className="gradient-text">Design System</span>
               </h2>
-              <div className="max-h-[400px] md:max-h-[600px] overflow-y-auto rounded-2xl border border-black/[0.06] shadow-sm bg-[#f5f0ee] p-3 md:p-5">
-                <PdfViewer src={project.designDoc} title={`${project.title} - Design System`} />
+              <div className="relative">
+                <div onClick={() => setDocView(true)} className="max-h-[400px] md:max-h-[min(480px,calc(100svh-200px))] overflow-y-auto rounded-2xl border border-black/[0.06] shadow-sm bg-[#f5f0ee] p-3 md:p-5 cursor-zoom-in">
+                  <PdfViewer src={project.designDoc} title={`${project.title} - Design System`} />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setDocView(true)}
+                  className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-zinc-900/80 px-4 py-1.5 text-sm text-white"
+                >
+                  {m.projects.viewAll}
+                </button>
               </div>
             </FadeIn>
           </div>
@@ -588,7 +536,31 @@ export default function ProjectDetailContent({ slug }: { slug: string }) {
               <h2 className="section-title text-2xl md:text-3xl font-black mb-5">
                 <span className="gradient-text">Sample Screens</span>
               </h2>
-              {/* 画像の縦横比で幅を配分し、高さをそろえて横に並べる */}
+              {/* 4枚以上はグリッドにし、各画面を切らずに全体を見せる（タップで拡大）。縦長の画面は2段分の高さを使う。3枚までは縦横比で幅を配分し、高さをそろえて横に並べる */}
+              {project.samples.length > 3 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 md:grid-flow-dense gap-4 items-start">
+                  {project.samples.map((sample) => (
+                    <div key={sample.src} className={sample.height > sample.width ? "md:row-span-2" : undefined}>
+                      <p className="text-sm text-zinc-500 mb-2">{sample.title}</p>
+                      <button
+                        type="button"
+                        onClick={() => setScreenView({ src: sample.src, alt: `${project.title} - ${sample.title}`, width: sample.width, height: sample.height })}
+                        aria-label={`${project.title} - ${sample.title}`}
+                        className="block w-full rounded-md overflow-hidden border border-black/[0.08] cursor-zoom-in"
+                      >
+                        <Image
+                          src={sample.src}
+                          alt={`${project.title} - ${sample.title}`}
+                          width={sample.width}
+                          height={sample.height}
+                          sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"
+                          className="w-full h-auto"
+                        />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              ) : (
               <div className="flex flex-col md:flex-row gap-4 md:items-start">
                 {project.samples.map((sample) => (
                   <div
@@ -601,7 +573,7 @@ export default function ProjectDetailContent({ slug }: { slug: string }) {
                       type="button"
                       onClick={() => setScreenView({ src: sample.src, alt: `${project.title} - ${sample.title}`, width: sample.width, height: sample.height })}
                       aria-label={`${project.title} - ${sample.title}`}
-                      className="block w-full rounded-xl overflow-hidden border border-black/[0.06] shadow-sm cursor-zoom-in"
+                      className="block w-full rounded-md overflow-hidden border border-black/[0.08] cursor-zoom-in"
                     >
                       <Image
                         src={sample.src}
@@ -615,6 +587,29 @@ export default function ProjectDetailContent({ slug }: { slug: string }) {
                   </div>
                 ))}
               </div>
+              )}
+            </FadeIn>
+          </div>
+        </section>
+      )}
+
+      {/* Design Process */}
+      {project.designProcess && (
+        <section className="py-6 px-6">
+          <div className="max-w-5xl mx-auto">
+            <FadeIn>
+              <h2 className="section-title text-2xl md:text-3xl font-black mb-5">
+                <span className="gradient-text">Design Process</span>
+              </h2>
+              <button type="button" className="block w-full rounded-2xl overflow-hidden card-clickable cursor-pointer" onClick={() => setLightbox(project.designProcess!)}>
+                <Image
+                  src={project.designProcess}
+                  alt={`${project.title} - Design Process`}
+                  width={1920}
+                  height={1080}
+                  className="w-full h-auto"
+                />
+              </button>
             </FadeIn>
           </div>
         </section>
@@ -699,6 +694,38 @@ export default function ProjectDetailContent({ slug }: { slug: string }) {
             </motion.div>
             <button
               onClick={() => setScreenView(null)}
+              aria-label="Close"
+              className="fixed top-5 right-5 w-9 h-9 rounded-full bg-white/90 text-zinc-900 flex items-center justify-center text-lg shadow-md hover:bg-white transition-colors"
+            >
+              &times;
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* デザインシステム（PDF）の拡大表示: 横幅を広げて描き直し、縦にスクロールして読む */}
+      <AnimatePresence>
+        {docView && project.designDoc && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-[200] bg-black/80 overflow-y-auto overscroll-contain cursor-pointer"
+            onClick={() => setDocView(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 16 }}
+              transition={{ duration: 0.3, ease }}
+              className="mx-auto my-10 w-[min(1200px,calc(100vw-3rem))] cursor-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <PdfViewer src={project.designDoc} title={`${project.title} - Design System`} />
+            </motion.div>
+            <button
+              onClick={() => setDocView(false)}
               aria-label="Close"
               className="fixed top-5 right-5 w-9 h-9 rounded-full bg-white/90 text-zinc-900 flex items-center justify-center text-lg shadow-md hover:bg-white transition-colors"
             >

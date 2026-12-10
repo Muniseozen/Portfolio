@@ -27,6 +27,7 @@
   - 例外：How I Work の 01〜05 のような装飾の大きな番号は、タイトルより目立たないよう薄くてよい（`aria-hidden` にし、意味は見出しや本文で伝える）
   - タグ: `rounded-full font-mono`。小 `px-2 py-0.5 text-xs`（カード内。My Works・Skills・Career）／大 `px-3 py-1 text-sm`（詳細ページのタイトル下だけ）
   - 角丸: グリッド・リストで繰り返すカードは `rounded-xl`、単独のパネルは `rounded-2xl`
+    - 例外：作品ページの Sample Screens の画像は `rounded-md`・影なし・細い枠線だけ（丸すぎるとAIっぽく見えるため）
   - クリックできる画像は `<button type="button">` にする。閉じるボタンなどアイコンだけのボタンには `aria-label`。装飾（NumberRain・Marquee）は `aria-hidden`
   - 「視差効果を減らす」設定には `MotionConfig reducedMotion="user"` と globals.css の `prefers-reduced-motion` で対応済み。新しい無限ループアニメーションを作ったら globals.css の一覧に追加する
 - Tailwind のクラスは必ず静的に記述すること。`grid-cols-${n}` のような動的クラスは本番で消えるため禁止。マッピングオブジェクトを使う

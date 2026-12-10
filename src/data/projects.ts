@@ -17,7 +17,6 @@ export interface Project {
   designProcess?: string;
   designSystem?: string;
   designDoc?: string; // デザイン説明資料（PDF）をページ内に埋め込んで見せる
-  prototype?: string;
   screens?: { src: string; label: string; title: string; width: number; height: number }[]; // 縦長のスマホ画面を並べて見せる（各画面は枠内スクロール）
   samples?: { src: string; title: string; width: number; height: number }[]; // ページ下部にその他の画面を横並びで見せる
   duration: string;
@@ -43,7 +42,7 @@ export const projects: Project[] = [
     description:
       "求職者と企業をつなぐマッチングプラットフォームです。iOSアプリと企業向けWebダッシュボードを設計・開発しました。",
     longDescription:
-      "求職者と企業をスムーズにマッチングさせるプラットフォームを、モバイルアプリとWeb管理画面の両面から設計・開発しました。iOSアプリは企画からリリースまで担当し、FigmaでのUI/UXデザイン、SwiftUIでのフロントエンド実装、AWSバックエンドの構築まで幅広く担当しました。企業向けWebダッシュボードではReactでの実装をリードし、求人管理・応募者管理・マッチングデータの可視化を実現しています。",
+      "受託開発が中心だった会社で、初めて立ち上げた自社サービスです。求職者向けのiOSアプリと、企業向けのWeb管理システムで、求職者と企業をつなぎます。プロダクトマネージャー（社内の役職は開発部長）として、企画・要件定義から6名のチームの進行管理までを担いながら、両方のUI/UX設計と実装も自分で行いました。企画・要件定義・デザインを一人で進めたあと、約6か月の開発を経て、2025年12月にApp Storeへリリースしました（会社売却に伴い、その後サービスは停止）。\n\nプロダクトの判断では、「誰が、どんな場面で使うか」を起点にしました。推薦する候補者の見せ方と課金の方法は、自分自身の採用経験をもとに見直し案を出し、採用されました。技術選定では、未経験のメンバーでも学びやすいSwiftUIと、拡張性と認証のセキュリティを重視してAWSを選んでいます。\n\nUI/UXは、ターゲットと競合のリサーチからユーザーフローを組み立て、Figmaのプロトタイプと、研修中の新入社員に使ってもらうユーザビリティテストで確かめながら進めました。面接日程カレンダーの仕様の検討が止まったときは、その場で仕様とデザイン案を示して話をまとめています。\n\n企業向けのWeb管理システムは、React・Vite・Tailwind CSSで実装しました。ダッシュボード、求人の作成・管理、候補者の検索・管理、メッセージ、面接日程の調整まで、採用の流れに沿って画面を組み立てています。",
     role: "PM・UI/UXデザイン・開発",
     tech: ["UI/UX Design", "Figma", "Swift", "SwiftUI", "AWS", "React", "Tailwind CSS"],
     gradient: "from-[#c2456e] via-[#d45e6a] to-[#e07850]",
@@ -51,35 +50,72 @@ export const projects: Project[] = [
     thumbnail: "/images/projects/uply-thumbnail.webp",
     preview: "/images/projects/uply-dashboard-and-sp-screens.webp",
     designProcess: "/images/projects/uply-figma.webp",
-    designSystem: "/images/projects/uply-components.webp",
-    prototype: "/images/projects/uply-prototype.webp",
-    duration: "2024.5 — 2026.1",
+    designDoc: "/docs/uply-design-system.pdf",
+    samples: [
+      { src: "/images/projects/uply-web-dashboard.webp", title: "ダッシュボード", width: 2400, height: 1533 },
+      { src: "/images/projects/uply-web-jobs.webp", title: "求人一覧", width: 2400, height: 1446 },
+      { src: "/images/projects/uply-web-search.webp", title: "求職者の検索", width: 2400, height: 1354 },
+      { src: "/images/projects/uply-web-chat.webp", title: "メッセージ", width: 2400, height: 1350 },
+      { src: "/images/projects/uply-web-interview.webp", title: "面接日程の調整", width: 2400, height: 1350 },
+      { src: "/images/projects/uply-web-job-new.webp", title: "新規求人作成", width: 2400, height: 3002 },
+      { src: "/images/projects/uply-web-candidates.webp", title: "候補者の管理", width: 2400, height: 1353 },
+      { src: "/images/projects/uply-web-ai.webp", title: "AI学習（履歴書の登録）", width: 2400, height: 1352 },
+    ],
+    duration: "2025.1 — 2026.1",
     team: "6 members",
     status: "Released",
     category: "work",
     type: "app",
     roleBreakdown: [
-      { title: "PM", tasks: ["プロダクトロードマップの策定", "スプリント計画とチームマネジメント"] },
-      { title: "UI/UX Design", tasks: ["Figmaでのユーザーフロー・UI設計", "ユーザビリティテストの実施と改善"] },
-      { title: "iOS Development", tasks: ["SwiftUIでのフロントエンド実装", "AWSバックエンドとの連携"] },
-      { title: "Web Dashboard", tasks: ["Reactでの管理画面実装", "求人管理・応募者管理・ダッシュボード機能"] },
+      { title: "PdM", tasks: ["新機能の要件定義・仕様策定", "スプリント計画と、6名のチームのスケジュール・品質管理", "技術選定（学びやすさからSwiftUI、拡張性と認証のセキュリティからAWS）"] },
+      { title: "UI/UX Design & Development", tasks: ["リサーチをもとにしたユーザーフロー・UI設計と、ユーザビリティテストによる改善", "SwiftUIで求職者向けiOSアプリ、React・Viteで企業向けWeb管理システムを実装", "AWS（Lambda・API Gateway）のバックエンド実装を一部担当"] },
     ],
-    challenges: [],
+    challenges: [
+      { problem: "求人を一つずつ開いて読み、フォームに入力して応募する流れでは、手間がかかって応募まで進みにくい", solution: "求人をカードで1件ずつ見せ、右にスワイプするだけで応募できる形式に" },
+      { problem: "求職者の入力項目が多く、登録の途中で手間取る（ユーザビリティテストで判明）", solution: "項目ごとに合ったキーボードを表示し、写真で読み取る機能を追加して入力の負担を軽減" },
+      { problem: "企業の担当者はPCで作業することが多く、スマホアプリだけでは採用業務を進めにくい", solution: "リリース後、企業向けWeb管理システムを1か月で追加開発し、求人作成から候補者の管理・面接日程の調整までPCで完結" },
+    ],
+    designRules: [
+      "カラーは役割で固定。ブランドのあたたかさを表すオレンジをメイン、情報を整理するニュートラル、状態を伝えるアクセント（グリーン・ブルー・レッド）",
+      "文字は Noto Sans の3つの太さだけ（Regular は本文、Medium はラベル・強調、SemiBold は見出し・ボタン）。サイズは24px〜10pxの7段階",
+      "レイアウトグリッドは、スマホ（430pt）が4列・ガター20px・余白16px、タブレット（874pt）が6列・ガター24px",
+      "アイコンは Iconify の24×24px・#4A4A4A に統一し、ナビゲーションでは Light / Fill のペアで選択状態を表す",
+      "企業側・応募者側の両アプリで共通に使うUIをコンポーネント化し、スワイプカードやスタンプはバリアントで状態を管理",
+    ],
     en: {
       title: "HR Matching Platform",
       subtitle: "iOS & Web / UI/UX Design / PM",
       description:
         "A matching platform connecting job seekers and companies. Designed and built an iOS app and a web dashboard for employers.",
       longDescription:
-        "I designed and developed a platform that smoothly matches job seekers with companies, covering both the mobile app and the web admin. For the iOS app, I was involved from planning to release, spanning UI/UX design in Figma, frontend implementation in SwiftUI, and building the AWS backend. For the employer web dashboard, I led the implementation in React, delivering job management, applicant management, and visualization of matching data.",
+        "The first in-house product of a company that had mainly done contract development. An iOS app for job seekers and a web admin system for employers connect the two sides. As product manager (my title was head of development), I owned planning and requirements and ran a team of six, while also designing and building the UI/UX of both myself. After I handled planning, requirements, and design on my own, about six months of development followed, and it launched on the App Store in December 2025 (the service was later shut down after the company was sold).\n\nI based product decisions on \"who uses it, and in what situation.\" Drawing on my own hiring experience, I proposed a new way to present recommended candidates and to charge for them, and the proposal was adopted. For the tech stack, I chose SwiftUI because it is easy for less experienced members to learn, and AWS for its scalability and secure authentication.\n\nFor UI/UX, I built user flows from research on the target users and competitors, and checked them with Figma prototypes and a usability test with new hires in training. When the spec for the interview calendar stalled, I laid out a spec and a design on the spot to move the discussion forward.\n\nI built the employer web admin system with React, Vite, and Tailwind CSS. The screens follow the hiring flow: dashboard, creating and managing job posts, searching and managing candidates, messages, and interview scheduling.",
       role: "PM / UI/UX Design / Development",
       roleBreakdown: [
-        { title: "PM", tasks: ["Product roadmap planning", "Sprint planning and team management"] },
-        { title: "UI/UX Design", tasks: ["User flows and UI design in Figma", "Usability testing and iteration"] },
-        { title: "iOS Development", tasks: ["Frontend implementation in SwiftUI", "Integration with the AWS backend"] },
-        { title: "Web Dashboard", tasks: ["Admin dashboard built with React", "Job management, applicant management, and dashboard features"] },
+        { title: "PdM", tasks: ["Requirements and specs for new features", "Sprint planning, plus schedule and quality management for a team of six", "Tech stack choices (SwiftUI for ease of learning, AWS for scalability and secure authentication)"] },
+        { title: "UI/UX Design & Development", tasks: ["User flows and UI based on research, improved through usability tests", "Built the job-seeker iOS app in SwiftUI and the employer web admin system in React and Vite", "Part of the backend on AWS (Lambda, API Gateway)"] },
       ],
-      challenges: [],
+      challenges: [
+        { problem: "Opening each job, reading it, and filling in a form to apply takes effort, so job seekers rarely get as far as applying", solution: "Jobs shown one card at a time, and a single swipe right sends the application" },
+        { problem: "Job seekers had many fields to fill in and got stuck during sign-up (found in usability tests)", solution: "Showed a suitable keyboard for each field and added photo scanning to cut down on typing" },
+        { problem: "Employer staff mostly work on PCs, so a mobile app alone made hiring work hard", solution: "After launch, built a web admin system for employers in one month, so everything from job posts to candidate management and interview scheduling can be done on a PC" },
+      ],
+      designRules: [
+        "Colors fixed by role: orange as the main color for the brand's warmth, neutrals to organize information, and accents (green, blue, red) to show status",
+        "Only three weights of Noto Sans (Regular for body text, Medium for labels and emphasis, SemiBold for headings and buttons), in a seven-step scale from 24px to 10px",
+        "Layout grid: 4 columns, 20px gutters, and 16px margins on mobile (430pt); 6 columns and 24px gutters on tablet (874pt)",
+        "Icons from Iconify at 24×24px in #4A4A4A, with Light / Fill pairs showing the selected state in navigation",
+        "UI shared by the employer and job-seeker apps built as components, with variants managing the states of swipe cards and stamps",
+      ],
+      samples: [
+        { src: "/images/projects/uply-web-dashboard.webp", title: "Dashboard", width: 2400, height: 1533 },
+        { src: "/images/projects/uply-web-jobs.webp", title: "Job Listings", width: 2400, height: 1446 },
+        { src: "/images/projects/uply-web-search.webp", title: "Candidate Search", width: 2400, height: 1354 },
+        { src: "/images/projects/uply-web-chat.webp", title: "Messages", width: 2400, height: 1350 },
+        { src: "/images/projects/uply-web-interview.webp", title: "Interview Scheduling", width: 2400, height: 1350 },
+        { src: "/images/projects/uply-web-job-new.webp", title: "New Job Posting", width: 2400, height: 3002 },
+        { src: "/images/projects/uply-web-candidates.webp", title: "Candidate Management", width: 2400, height: 1353 },
+        { src: "/images/projects/uply-web-ai.webp", title: "AI Training (Resume Upload)", width: 2400, height: 1352 },
+      ],
     },
   },
   {
@@ -97,7 +133,7 @@ export const projects: Project[] = [
     emoji: "&#x1F45C;",
     thumbnail: "/images/projects/mycloset-thumbnail.webp",
     designProcess: "/images/projects/mycloset-screens.webp",
-    duration: "2023.5 — 2024.4",
+    duration: "2023.5 — 2024.12",
     team: "",
     status: "Released",
     category: "work",
@@ -141,7 +177,7 @@ export const projects: Project[] = [
     url: "https://y-n-p.co.jp/",
     preview: "/images/projects/ynp-preview.webp",
     designProcess: "/images/projects/ynp-figma-grids.webp",
-    duration: "2024.5 — 2025.9",
+    duration: "2025.1 — 2025.9",
     team: "",
     status: "Completed",
     category: "work",
@@ -154,6 +190,12 @@ export const projects: Project[] = [
       { problem: "ページ数・情報量が少なく、企業の魅力が十分に伝わらない構成", solution: "事業内容・実績・採用情報などのページを新設し、訪問者が知りたい情報にアクセスしやすい構成に再設計" },
       { problem: "企業の目的やビジョンと合っていないキャッチコピー", solution: "ヒアリングを重ね、企業の強みとターゲットに刺さるメッセージを策定し、ファーストビューで明確に伝わるコピーに刷新" },
       { problem: "余白が多く、コンテンツが少ない印象で信頼感に欠けるデザイン", solution: "適切な余白バランスとビジュアル要素を配置し、プロフェッショナルで信頼感のあるデザインに改善" },
+    ],
+    designRules: [
+      "ブランドカラーはオレンジの5段階（Dark〜Light）に絞る",
+      "全ページに共通のカラムグリッドを敷き、要素の位置をそろえる",
+      "各ページの冒頭に、大きな英字の見出し（ABOUT US・RECRUIT・NEWS など）を置いて統一",
+      "主なページの最後には研修制度・福利厚生・オフィスへのリンクを置き、サイト内を回遊できるようにする",
     ],
     en: {
       title: "YNP Inc. Corporate Website",
@@ -172,6 +214,12 @@ export const projects: Project[] = [
         { problem: "The tagline didn't match the company's purpose or vision", solution: "Through repeated interviews, defined a message built on the company's strengths that resonates with its audience, and rewrote the copy so it lands clearly in the first view" },
         { problem: "Excessive whitespace made the content feel thin and undermined trust", solution: "Balanced spacing and visual elements to create a professional, trustworthy design" },
       ],
+      designRules: [
+        "Brand colors limited to five shades of orange (Dark to Light)",
+        "A shared column grid on every page to align elements",
+        "Every page opens with a large English heading (ABOUT US, RECRUIT, NEWS, and so on)",
+        "Main pages end with links to Training, Benefits, and Office so visitors keep exploring",
+      ],
     },
   },
   {
@@ -182,7 +230,7 @@ export const projects: Project[] = [
     description:
       "内定者に「この会社に入りたい」と思ってもらうためのLPです。お祝いの気持ちと入社後のイメージが伝わるよう、企画・構成・コピー・デザインをすべて担当しました。",
     longDescription:
-      "内定が決まった方に「この会社で働きたい」と思ってもらうためのランディングページです。ファーストビューでは社員の写真に「未経験からのITデビュー！」のコピーを重ね、すぐ下に「内定おめでとうございます」のメッセージを大きく置きました。最初にお祝いの気持ちが伝わるよう、ゴールドとベージュを基調にした温かいトーンでまとめています。\n\n会社の魅力は、研修制度・カウンセリング・社内託児所・資格取得支援の4つに絞り、写真を添えて紹介しました。先輩社員の声では、未経験から入社した2名の成長の道のりを一言の見出しとともに載せ、自分の数年後を想像できるようにしています。入社後の1か月研修は、週ごとのテーマと内容を研修中の写真とあわせて具体的に示し、入社までの4つのステップとよくある質問で、入社前の不安に先回りして答えています。\n\nUI/UXの面では、長いページでも迷わず読めることを大切にしました。ヘッダーのメニューから各セクションへ直接移動でき、知りたい情報にすぐたどり着けます。魅力・研修・先輩社員の声は写真・見出し・本文の同じ型でそろえ、流し読みでも比べやすくしました。ページの最後には問い合わせボタンを置き、読み終えたあとの次の行動につなげています。",
+      "内定が決まった方に「この会社で働きたい」と思ってもらうためのランディングページです。ファーストビューでは社員の写真に「未経験からのITデビュー！」のコピーを重ね、すぐ下に「内定おめでとうございます」のメッセージを大きく置きました。最初にお祝いの気持ちが伝わるよう、ゴールドとベージュを基調にした温かいトーンでまとめています。\n\n会社の魅力は、研修制度・カウンセリング・社内託児所・資格取得支援の4つに絞り、写真を添えて紹介しました。先輩社員の声では、未経験から入社した2名の成長の道のりを一言の見出しとともに載せ、自分の数年後を想像できるようにしています。入社後の1か月研修は、週ごとのテーマと内容を研修中の写真とあわせて具体的に示し、入社までの4つのステップとよくある質問で、入社前の不安に先回りして答えています。\n\nUI/UXの面では、長いページでも迷わず読めることを大切にしました。具体的な工夫は、下の「Challenges」と「Design Rules」にまとめています。",
     role: "企画・UI/UXデザイン",
     tech: ["UI/UX Design", "Canva"],
     gradient: "from-[#a83660] via-[#b84468] to-[#c2456e]",
@@ -190,7 +238,7 @@ export const projects: Project[] = [
     thumbnail: "/images/projects/naitei-lp-thumbnail.webp",
     url: "https://ynp-naitei.my.canva.site/lp",
     preview: "/images/projects/naitei-lp-preview.webp",
-    duration: "2024.5 — 2025.9",
+    duration: "2025.1 — 2025.9",
     team: "",
     status: "Completed",
     category: "work",
@@ -199,20 +247,40 @@ export const projects: Project[] = [
       { title: "Planning & Structure", tasks: ["内定者が抱く不安と、知りたいことの整理", "LP全体の構成・情報設計", "キャッチコピー・文章の作成"] },
       { title: "Design", tasks: ["お祝いの気持ちが伝わる、ゴールドとベージュの温かいトーン設計", "写真・見出し・本文の型をそろえ、各セクションへ直接移動できる画面設計", "Canvaでのビジュアル制作"] },
     ],
-    challenges: [],
+    challenges: [
+      { problem: "内定から入社までの間、入社後の働き方や研修が見えず、内定者が不安を抱えやすい", solution: "先輩社員の声、週ごとの1か月研修、よくある質問で、入社後の姿を具体的に提示" },
+      { problem: "情報量が多く、長いページで知りたい情報にたどり着きにくい", solution: "ヘッダーメニューから各セクションへ直接移動でき、写真・見出し・本文の型をそろえて流し読みしやすい構成" },
+      { problem: "事務的な案内だけでは、内定のお祝いの気持ちが伝わらない", solution: "ファーストビューに「内定おめでとうございます」を大きく置き、ゴールドとベージュの温かいトーンで統一" },
+    ],
+    designRules: [
+      "お祝いと温かさを伝える、ゴールドとベージュを基調にした配色",
+      "会社の魅力・研修・先輩社員の声は、写真・見出し・本文の同じ型でそろえる",
+      "入社までの流れのように順番のある情報は、STEP 01〜04 の番号で示す",
+      "ヘッダーメニューから各セクションへ直接移動でき、ページの最後には問い合わせボタンを置く",
+    ],
     en: {
       title: "Landing Page for Incoming Hires",
       subtitle: "LP / UI/UX Design / Planning",
       description:
         "An LP that makes incoming hires think, \"I want to join this company.\" I handled planning, structure, copy, and design so that it conveys both congratulations and a clear picture of life after joining.",
       longDescription:
-        "A landing page that makes people who have just received an offer think, \"I want to work here.\" The first view places the headline \"Your IT debut, starting from zero experience!\" over a photo of an employee, with a large \"Congratulations on your offer\" message right below. To make the congratulations come through first, the page uses a warm tone based on gold and beige.\n\nThe company's appeal is narrowed down to four points (training, counseling, an on-site daycare, and certification support), each shown with a photo. The employee stories follow two people who joined with no IT experience, each led by a one-line headline, so readers can picture themselves a few years from now. The one-month training is laid out week by week, with each week's themes and content shown alongside photos from the training, and the four steps to joining plus a FAQ answer common worries before they come up.\n\nOn the UI/UX side, I focused on keeping a long page easy to navigate. The header menu jumps straight to each section, so readers reach what they want quickly. The appeal points, training weeks, and employee stories share the same pattern of photo, heading, and text, which makes them easy to skim and compare. A contact button at the end gives readers a clear next action.",
+        "A landing page that makes people who have just received an offer think, \"I want to work here.\" The first view places the headline \"Your IT debut, starting from zero experience!\" over a photo of an employee, with a large \"Congratulations on your offer\" message right below. To make the congratulations come through first, the page uses a warm tone based on gold and beige.\n\nThe company's appeal is narrowed down to four points (training, counseling, an on-site daycare, and certification support), each shown with a photo. The employee stories follow two people who joined with no IT experience, each led by a one-line headline, so readers can picture themselves a few years from now. The one-month training is laid out week by week, with each week's themes and content shown alongside photos from the training, and the four steps to joining plus a FAQ answer common worries before they come up.\n\nOn the UI/UX side, I focused on keeping a long page easy to navigate. The specific choices are listed under \"Challenges\" and \"Design Rules\" below.",
       role: "Planning / UI/UX Design",
       roleBreakdown: [
         { title: "Planning & Structure", tasks: ["Sorting out incoming hires' worries and what they want to know", "Overall LP structure and information architecture", "Headlines and copywriting"] },
         { title: "Design", tasks: ["A warm gold-and-beige tone that conveys congratulations", "A consistent photo-heading-text pattern, with menu links that jump straight to each section", "Visual production in Canva"] },
       ],
-      challenges: [],
+      challenges: [
+        { problem: "Between the offer and the first day, new hires can't picture their work or training, so they easily feel anxious", solution: "Employee stories, a week-by-week one-month training plan, and a FAQ show concretely what life after joining looks like" },
+        { problem: "With so much information, it's hard to find what you want on a long page", solution: "Header menu links jump straight to each section, and a shared photo-heading-text pattern makes the page easy to skim" },
+        { problem: "A purely administrative guide doesn't convey congratulations", solution: "A large \"Congratulations on your offer\" in the first view, with a warm gold-and-beige tone throughout" },
+      ],
+      designRules: [
+        "A gold-and-beige palette that conveys congratulations and warmth",
+        "Company appeal, training, and employee stories share the same photo-heading-text pattern",
+        "Ordered information, such as the steps to joining, is numbered STEP 01–04",
+        "Header menu links jump to each section, and a contact button sits at the end of the page",
+      ],
     },
   },
   {
@@ -230,7 +298,7 @@ export const projects: Project[] = [
     emoji: "&#x1F1F3;&#x1F1F1;",
     thumbnail: "/images/projects/netherlands-lp-thumbnail.webp",
     preview: "/images/projects/netherlands-lp-preview.webp",
-    duration: "2024.5 — 2025.9",
+    duration: "2025.1 — 2025.9",
     team: "",
     status: "Completed",
     category: "work",
@@ -239,7 +307,17 @@ export const projects: Project[] = [
       { title: "Planning & Structure", tasks: ["LP全体の構成・情報設計", "キャッチコピー・セクション文章の作成", "研修内容・料金・フローの情報整理"] },
       { title: "Design", tasks: ["Canvaでのビジュアルデザイン・制作", "ダークネイビー基調のトーン設計", "写真・マップを活用したレイアウト設計"] },
     ],
-    challenges: [],
+    challenges: [
+      { problem: "ターゲットは海外でキャリアを広げたいエンジニア。日本のLPによくある明るいトーンでは響きにくい", solution: "ダークネイビーを基調にした、海外風のビジュアルに統一" },
+      { problem: "海外で働く自分の姿をイメージしにくい", solution: "現地オフィスや街並みの写真を大きく配置し、「ここで働く自分」を想像できる世界観に" },
+      { problem: "特長・スケジュール・料金・研修生の声・FAQと情報量が多く、読み疲れしやすい", solution: "セクションごとにメリハリをつけ、スクロールしても読み疲れしないレイアウトに" },
+    ],
+    designRules: [
+      "ダークネイビーを基調にし、ボタンや流れの線などの強調はゴールド系の1色に絞る",
+      "見出しは、日本語を大きく、英語を小さく添える形でそろえる",
+      "現地オフィスや街並みの写真を大きく使い、働く姿を想像できるようにする",
+      "特長は番号付き、申し込みからの流れは写真付きのステップで示す",
+    ],
     en: {
       title: "Netherlands IT Training Program LP",
       subtitle: "LP / UI/UX Design / Planning",
@@ -252,7 +330,17 @@ export const projects: Project[] = [
         { title: "Planning & Structure", tasks: ["Overall LP structure and information architecture", "Headlines and section copy", "Organizing training content, pricing, and flow"] },
         { title: "Design", tasks: ["Visual design and production in Canva", "Tone design based on dark navy", "Layouts using photos and maps"] },
       ],
-      challenges: [],
+      challenges: [
+        { problem: "The audience is engineers who want to build a career abroad; the bright tone common in Japanese LPs wouldn't resonate", solution: "A consistent, international look built on dark navy" },
+        { problem: "It's hard to picture yourself working abroad", solution: "Large photos of the local office and streets create a world where readers can imagine working there" },
+        { problem: "Features, schedule, pricing, trainee stories, and FAQ make for a lot of content that can tire readers", solution: "Clear contrast between sections keeps the page easy to read all the way down" },
+      ],
+      designRules: [
+        "A dark navy base, with emphasis such as buttons and flow lines limited to one gold tone",
+        "Headings pair large Japanese text with a small English line",
+        "Large photos of the local office and streets so readers can picture working there",
+        "Features are numbered, and the path from applying to starting is shown as steps with photos",
+      ],
     },
   },
   {
@@ -283,7 +371,18 @@ export const projects: Project[] = [
       { title: "Planning & Structure", tasks: ["訴求内容と情報の優先順位の整理", "記事ごとのページ構成の検討"] },
       { title: "Design", tasks: ["スマートフォン向けページのデザイン", "号ごとのテーマに合わせた配色・装飾", "関係部署との制作調整・修正対応"] },
     ],
-    challenges: [],
+    challenges: [
+      { problem: "長い記事を、スマートフォンでは読み進めにくい", solution: "見出しと余白で区切り、比較は横並び、ポイントは番号付きで整理" },
+      { problem: "美容の内容は、文章だけではイメージしにくい", solution: "図解やイラストを交え、視覚的に理解できる構成に" },
+      { problem: "連載としての統一感と、号ごとのテーマの違いを両立させたい", solution: "共通のタイトル・見出しのルールは保ち、号ごとにアクセントカラーや囲みの形を変更" },
+    ],
+    designRules: [
+      "淡い配色と繊細な装飾で、甘くなりすぎない清潔感のある女性らしさを表現",
+      "記事は PART で大きく分け、トピックごとに大きな番号を付ける",
+      "大事な数字（80%・10% など）は、アクセントカラーで大きく見せる",
+      "比較は横並び、データはグラフや図解で見せる",
+      "シリーズ共通のタイトル・見出しのルールを保ち、号ごとにアクセントカラーと囲みの形を変える",
+    ],
     en: {
       title: "E-commerce Beauty Column Vol. 10–12",
       subtitle: "Web / Editorial Design / SP Only",
@@ -296,7 +395,18 @@ export const projects: Project[] = [
         { title: "Planning & Structure", tasks: ["Sorting out the message and the priority of information", "Planning the page structure for each article"] },
         { title: "Design", tasks: ["Page design for smartphones", "Colors and ornaments tailored to each issue's theme", "Coordinating with related departments and handling revisions"] },
       ],
-      challenges: [],
+      challenges: [
+        { problem: "Long articles are hard to keep reading on a smartphone", solution: "Broke content up with headings and spacing, put comparisons side by side, and numbered the key points" },
+        { problem: "Beauty topics are hard to picture from text alone", solution: "Added diagrams and illustrations so readers can understand visually" },
+        { problem: "Needed to keep the series consistent while giving each issue its own feel", solution: "Kept shared title and heading rules, and changed the accent color and box shapes for each issue" },
+      ],
+      designRules: [
+        "Soft colors and delicate details for a clean, feminine look that isn't too sweet",
+        "Articles split into PARTs, with a large number on each topic",
+        "Key numbers (80%, 10%, and so on) shown large in the accent color",
+        "Comparisons side by side, and data shown as charts or diagrams",
+        "Shared title and heading rules across the series, with a different accent color and box shape for each issue",
+      ],
       screens: [
         { src: "/images/projects/beauty-column-vol10.webp", label: "Vol. 10", title: "Fun facts about UV care and ultraviolet rays", width: 750, height: 9316 },
         { src: "/images/projects/beauty-column-vol11.webp", label: "Vol. 11", title: "A guide to pore care for adults", width: 750, height: 9574 },
@@ -312,7 +422,7 @@ export const projects: Project[] = [
     description:
       "企業が従業員のストレスチェックやサーベイを行うサービスです。従業員が結果を見る画面と、企業の担当者が使う管理画面の両方のUIを設計しました。",
     longDescription:
-      "企業が従業員のストレスチェックやサーベイを行うためのサービスです。従業員が自分の結果を見る画面と、企業の担当者が使う管理画面の2つがあり、両方のUIを設計しました。\n\n結果画面は数字が多く、従業員が「自分は今どういう状態か」をすぐにはつかみにくいことが課題でした。また、サーベイの種類ごとに測り方が違うため、画面ごとに見方が変わると利用者が迷ってしまいます。企業の担当者には、たくさんの数字の中から「どこから対応すればいいか」を見つけられることが求められました。そこで、下の「Design Rules」にまとめたルールを決め、すべての画面に当てはめています。\n\nデザインレビューと開発チームとの仕様調整を経て、デザインを納品しました。",
+      "企業が従業員のストレスチェックやサーベイを行うためのサービスです。従業員が自分の結果を見る画面と、企業の担当者が使う管理画面の2つがあり、両方のUIを設計しました。\n\n数字の多い画面を、従業員にも企業の担当者にも読み取りやすくすることを目指しました。課題と解決は下の「Challenges」に、すべての画面に当てはめたルールは「Design Rules」にまとめています。\n\nデザインレビューと開発チームとの仕様調整を経て、デザインを納品しました。",
     role: "UI/UXデザイン",
     tech: ["UI/UX Design", "Figma"],
     gradient: "from-[#9b2c5a] via-[#a83660] to-[#c2456e]",
@@ -335,7 +445,11 @@ export const projects: Project[] = [
       { title: "Planning & Structure", tasks: ["結果の見せ方に沿った情報整理とユーザー導線の設計", "ワイヤーフレームによる画面構成の具体化"] },
       { title: "Design", tasks: ["視認性と操作性を考慮した画面レイアウト・UIデザイン", "デザインレビューへの対応、開発チームとの仕様調整"] },
     ],
-    challenges: [],
+    challenges: [
+      { problem: "結果画面は数字が多く、従業員が「自分は今どういう状態か」をすぐにつかみにくい", solution: "上に総合の判定と大事な数字、下に細かい結果を置き、全体から詳細へ読み進められる構成に" },
+      { problem: "サーベイの種類ごとに測り方が違い、画面ごとに見方が変わると利用者が迷う", solution: "並び順と色の意味を全サーベイで共通にし、画面の型を統一" },
+      { problem: "企業の担当者は、たくさんの数字の中から「どこから対応すればいいか」を見つける必要がある", solution: "対応が必要な数字を赤い枠とラベルで目立たせ、判定は色だけでなくラベルとアイコンでも表示" },
+    ],
     designRules: [
       "上に総合の判定と大事な数字、下に細かい結果。全体から詳細へ読み進められる構成",
       "項目どうしの比較は棒グラフ、複数の項目のバランスはレーダーチャート、時間の変化は折れ線グラフ、正確な数字は表",
@@ -349,13 +463,17 @@ export const projects: Project[] = [
       description:
         "A service that companies use to run stress checks and surveys for their employees. I designed the UI for both the screens where employees see their results and the admin screens used by company staff.",
       longDescription:
-        "A service that companies use to run stress checks and surveys for their employees. It has two sides: screens where employees see their own results, and admin screens used by the people in charge at each company. I designed the UI for both.\n\nThe results screens are full of numbers, so it was hard for employees to quickly grasp \"how am I doing right now?\" Each type of survey also measures things differently, and if every screen had to be read in a different way, users would get lost. Company staff, meanwhile, needed to find \"where to act first\" among a large number of figures. So I set the rules listed under \"Design Rules\" below and applied them to every screen.\n\nAfter design reviews and spec alignment with the development team, I delivered the final designs.",
+        "A service that companies use to run stress checks and surveys for their employees. It has two sides: screens where employees see their own results, and admin screens used by the people in charge at each company. I designed the UI for both.\n\nThe goal was to make number-heavy screens easy to read for both employees and company staff. The challenges and how I solved them are under \"Challenges\" below, and the rules applied to every screen are under \"Design Rules.\"\n\nAfter design reviews and spec alignment with the development team, I delivered the final designs.",
       role: "UI/UX Design",
       roleBreakdown: [
         { title: "Planning & Structure", tasks: ["Information design and user flows built around how results are presented", "Turning the screen structure into wireframes"] },
         { title: "Design", tasks: ["Screen layouts and UI design that balance readability and usability", "Handling design reviews and aligning specs with the development team"] },
       ],
-      challenges: [],
+      challenges: [
+        { problem: "The results screens are full of numbers, so employees can't quickly grasp \"how am I doing right now?\"", solution: "Overall assessment and key numbers at the top, details below, so readers move from the big picture to the details" },
+        { problem: "Each survey type measures things differently, and users get lost if every screen reads differently", solution: "Made the order and color meanings common to all surveys, with one shared screen pattern" },
+        { problem: "Company staff need to find \"where to act first\" among many figures", solution: "Numbers that need action stand out with a red border and label, and ratings use labels and icons, not color alone" },
+      ],
       designRules: [
         "Overall assessment and key numbers at the top, detailed results below, so readers move from the big picture to the details",
         "Bar charts to compare items, radar charts for the balance across several items, line charts for change over time, and tables for exact numbers",
@@ -401,7 +519,17 @@ export const projects: Project[] = [
       { title: "Planning & Structure", tasks: ["企画内容に基づく情報整理・コンテンツ構成の設計", "ユーザー導線・画面遷移の設計", "ワイヤーフレームの作成"] },
       { title: "Design", tasks: ["管理画面・ダッシュボード・一覧・詳細画面のUIデザイン", "開発チームとの仕様調整・デザイン修正対応"] },
     ],
-    challenges: [],
+    challenges: [
+      { problem: "管理者は、多くの応募者の対応状況を把握する必要がある", solution: "氏名・連絡先・来場情報・ステータスを一覧にまとめ、ステータスは色付きのラベルでひと目で分かるように" },
+      { problem: "応募者は入職までの手続きが多く、次に何をすればよいか分かりにくい", solution: "手続きを4つのステップに分け、いま何をすればよいかが分かるマイページに集約" },
+    ],
+    designRules: [
+      "視認性の高いシンプルな配色。ブランドカラー1色に、成功・注意・警告を伝えるアクセントをダークとライトの組で定義",
+      "書体は Noto Sans JP。タイトル・通常テキスト・小テキスト・キャプションの4段階に、PC・SPそれぞれのサイズと太さを定義",
+      "アイコンはシステム全体で統一し、意味が直感的に伝わるものを選定",
+      "基本レイアウトはメニュー・ヘッダー・コンテンツ・フッターの4エリアに分け、全画面で共通に",
+      "一覧・入力・アップロード・モーダルの画面ごとに、PC・SPそれぞれの余白・文字サイズ・行間を決めた型を用意",
+    ],
     en: {
       title: "Staff Management Portal",
       subtitle: "Web / UI/UX Design",
@@ -414,7 +542,17 @@ export const projects: Project[] = [
         { title: "Planning & Structure", tasks: ["Information design and content structure based on the plan", "User flows and screen transitions", "Wireframes"] },
         { title: "Design", tasks: ["UI design for the admin screens, dashboard, lists, and detail views", "Aligning specs with the development team and handling design revisions"] },
       ],
-      challenges: [],
+      challenges: [
+        { problem: "Admins need to keep track of where many applicants stand", solution: "Name, contact, visit info, and status in one list, with color-coded status labels readable at a glance" },
+        { problem: "Applicants face many steps before starting work and can't tell what to do next", solution: "Split the process into four steps on a My Page that shows what to do now" },
+      ],
+      designRules: [
+        "A simple, highly legible palette: one brand color, plus success, caution, and warning accents defined as dark and light pairs",
+        "Noto Sans JP, with sizes and weights for four levels (title, body, small text, caption) defined for both desktop and mobile",
+        "One icon set across the whole system, chosen so meanings come across intuitively",
+        "A base layout split into four areas (menu, header, content, footer), shared by every screen",
+        "Templates for list, input, upload, and modal screens, with spacing, font sizes, and line heights set for desktop and mobile",
+      ],
       samples: [
         { src: "/images/projects/staff-portal-applicant-detail.webp", title: "Applicant Details (Desktop)", width: 1440, height: 3390 },
         { src: "/images/projects/staff-portal-step2-sp.webp", title: "STEP2 Form (Mobile)", width: 375, height: 1907 },
@@ -444,12 +582,21 @@ export const projects: Project[] = [
     category: "personal",
     type: "web",
     roleBreakdown: [
-      { title: "Planning & Structure", tasks: ["「仕事場をのぞいてもらう」というサイトのテーマを決める", "トップ → About → Skills → My Works → How I Work → Contact の流れと情報設計", "フリーランスの依頼につながるように、見る人が迷わない導線を設計"] },
-      { title: "Avatar", tasks: ["Nano Banana で、自分をもとにしたアバター画像を作成", "Kling AI で9方向・待機・手を振る動きのアニメーションを作成（方向ごとにプロンプトを書き分けて何度も調整）", "動画をコマに分けて背景を切り抜き、PC 用（高画質）とスマホ用（軽量）の画像に書き出し", "マウスの位置で顔と目線を切り替え、クリックで手を振って吹き出しでひとこと話す動きを実装"] },
-      { title: "Design", tasks: ["ワイン・ローズを軸にしたブランドカラーとタイポグラフィの設計", "自己紹介を社員証とチャット画面で見せる About のデザイン", "机・本・コーヒーカップを置いたオフィスの背景画像の制作", "PC・タブレット・スマホそれぞれのレイアウト調整"] },
-      { title: "Development", tasks: ["Next.js（App Router）・TypeScript・Tailwind CSS での実装", "Framer Motion でのアニメーション（スクロールに合わせた表示・ホバーなど）", "アバターの手の動きに合わせたタイピング音と、フェードイン・アウトする BGM", "日本語・英語の2言語対応と、「視差効果を減らす」設定への対応"] },
+      { title: "Planning & Design", tasks: ["「仕事場をのぞいてもらう」というテーマと、トップ → About → Skills → My Works → How I Work → Contact の情報設計", "ワイン・ローズを軸にしたブランドカラーとタイポグラフィ、社員証とチャット画面で見せる About のデザイン", "Nano Banana と Kling AI で、自分をもとにしたアバターと9方向の動きを制作（方向ごとにプロンプトを書き分けて何度も調整）", "PC・タブレット・スマホそれぞれのレイアウト調整"] },
+      { title: "Development", tasks: ["Next.js（App Router）・TypeScript・Tailwind CSS での実装", "マウスの位置で顔と目線が切り替わり、クリックで手を振るアバターの実装", "Framer Motion でのアニメーションと、手の動きに合わせたタイピング音・BGM", "日本語・英語の2言語対応と、「視差効果を減らす」設定への対応"] },
     ],
-    challenges: [],
+    challenges: [
+      { problem: "よくあるポートフォリオでは、作品は見えても人柄や働き方が伝わりにくい", solution: "「仕事場をのぞいてもらう」をテーマに、マウスに反応するアバターと、社員証・チャット形式の自己紹介を用意" },
+      { problem: "Kling AI は、プロンプトが合わないと思ったとおりに動かない", solution: "9方向それぞれにプロンプトを書き分け、顔の向き・目線・動きの大きさが合うまで何度も調整" },
+      { problem: "アバターの動きはコマ数が多く、スマホでは重くなる", solution: "PC用（高画質）とスマホ用（軽量）に分けて画像を書き出し" },
+    ],
+    designRules: [
+      "ブランドカラーはワイン・ローズに絞り、文字の強調は .gradient-text のクラスでそろえる",
+      "本文は zinc-600、補助の文字は zinc-500。薄い色はコントラストが足りないため文字には使わない",
+      "文字サイズは text-xs 以上。見出しは極端に太く、本文は text-sm にそろえる",
+      "角丸は、くり返し並ぶカードは rounded-xl、単独のパネルは rounded-2xl。タグは小・大の2サイズだけ",
+      "ずっと続くアニメーションは、「視差効果を減らす」設定のときは止める",
+    ],
     en: {
       title: "Portfolio Website",
       subtitle: "Web / Design & Development",
@@ -460,12 +607,21 @@ export const projects: Project[] = [
 
       role: "Planning, Design & Development",
       roleBreakdown: [
-        { title: "Planning & Structure", tasks: ["Setting the site's theme: \"a peek into my workspace\"", "Information design and the flow: Top → About → Skills → My Works → How I Work → Contact", "Clear paths that lead visitors toward freelance inquiries"] },
-        { title: "Avatar", tasks: ["Creating an avatar image based on myself with Nano Banana", "Animating nine directions, idle, and waving with Kling AI (a separate prompt for each, refined many times)", "Splitting the videos into frames, removing the background, and exporting high-quality (desktop) and lightweight (mobile) images", "Switching the face and gaze with the mouse position, plus a wave and a short speech bubble on click"] },
-        { title: "Design", tasks: ["Brand colors (wine and rose) and typography", "An About section shown as an ID badge and a chat screen", "Creating the office background with a desk, books, and a coffee cup", "Layouts tuned for desktop, tablet, and smartphone"] },
-        { title: "Development", tasks: ["Implementation with Next.js (App Router), TypeScript, and Tailwind CSS", "Animation with Framer Motion (scroll reveals, hovers, and more)", "A typing sound synced to the avatar's hands, and background music that fades in and out", "Japanese/English support and respect for the \"reduce motion\" setting"] },
+        { title: "Planning & Design", tasks: ["The theme \"a peek into my workspace\" and the information design: Top → About → Skills → My Works → How I Work → Contact", "Brand colors (wine and rose), typography, and an About section shown as an ID badge and a chat screen", "An avatar based on myself and its nine-direction motion, made with Nano Banana and Kling AI (a separate prompt for each direction, refined many times)", "Layouts tuned for desktop, tablet, and smartphone"] },
+        { title: "Development", tasks: ["Implementation with Next.js (App Router), TypeScript, and Tailwind CSS", "An avatar whose face and gaze follow the mouse and that waves when clicked", "Animation with Framer Motion, plus a typing sound synced to the avatar's hands and background music", "Japanese/English support and respect for the \"reduce motion\" setting"] },
       ],
-      challenges: [],
+      challenges: [
+        { problem: "Typical portfolios show the work but not the person or how they work", solution: "Built around \"a peek into my workspace\": an avatar that reacts to the mouse, plus a self-introduction as an ID badge and a chat" },
+        { problem: "Kling AI doesn't move as intended unless the prompt is just right", solution: "Wrote a separate prompt for each of nine directions and refined them until the face direction, gaze, and motion looked right" },
+        { problem: "The avatar's motion has many frames and gets heavy on smartphones", solution: "Exported separate image sets: high quality for desktop and lightweight for mobile" },
+      ],
+      designRules: [
+        "Brand colors limited to wine and rose, with text emphasis always through the .gradient-text class",
+        "Body text in zinc-600 and supporting text in zinc-500; lighter colors lack contrast, so they're never used for text",
+        "No text smaller than text-xs; headings are extra bold and body text is text-sm",
+        "Repeated cards use rounded-xl and standalone panels use rounded-2xl; tags come in just two sizes",
+        "Looping animations stop when the \"reduce motion\" setting is on",
+      ],
     },
   },
 ];

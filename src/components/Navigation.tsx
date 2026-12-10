@@ -128,7 +128,10 @@ export default function Navigation({ variant = "home", backHash }: NavigationPro
               </div>
             </>
           ) : (
-            <LanguageToggle />
+            <div className="flex items-center gap-2">
+              <SoundToggle />
+              <LanguageToggle />
+            </div>
           )}
         </div>
       </div>

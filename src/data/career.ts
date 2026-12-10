@@ -49,7 +49,7 @@ export const careerProjects: CareerProject[] = [
     },
   },
   {
-    period: "2023.2 — 2023.5",
+    period: "2023.2 — 2023.6",
     title: "請求書自動発行システム マニュアル整備・テスト",
     role: "マニュアル作成・テスト",
     description: [
@@ -78,7 +78,7 @@ export const careerProjects: CareerProject[] = [
     },
   },
   {
-    period: "2023.5 — 2024.4",
+    period: "2023.5 — 2024.12",
     title: "My Closet（インフルエンサー向けフリマアプリ）",
     role: "リーダー・UI/UX設計・iOS実装",
     description: [
@@ -111,7 +111,7 @@ export const careerProjects: CareerProject[] = [
     },
   },
   {
-    period: "2024.5 — 2026.1",
+    period: "2025.1 — 2026.1",
     title: "Uply（人材マッチングサービス）",
     role: "PdM・UI/UX設計・実装",
     description: [
@@ -119,7 +119,7 @@ export const careerProjects: CareerProject[] = [
       "Figmaでユーザーフロー・UIを設計し、ユーザビリティテストの結果をもとに改善",
       "SwiftUIで求職者向けiOSアプリを、React・Viteで企業向けWeb管理システムを実装",
       "生成AI（Claude Code）をチームに導入し、未経験メンバーの育成も担当",
-      "2025年1月にApp Storeへリリース（会社売却に伴い、その後サービスは停止）",
+      "2025年12月にApp Storeへリリース（会社売却に伴い、その後サービスは停止）",
     ],
     tech: ["Swift", "SwiftUI", "React", "Tailwind CSS", "AWS", "Figma"],
     href: "/projects/hr-matching-platform",
@@ -143,7 +143,7 @@ export const careerProjects: CareerProject[] = [
         "Designed user flows and UI in Figma, and improved them based on usability tests",
         "Built the job-seeker iOS app in SwiftUI and the employer web admin system in React and Vite",
         "Introduced generative AI (Claude Code) to the team and mentored members new to development",
-        "Released on the App Store in January 2025 (the service was later shut down after the company was sold)",
+        "Released on the App Store in December 2025 (the service was later shut down after the company was sold)",
       ],
       concurrent: {
         title: "Website & LP Planning and Design",
@@ -159,7 +159,7 @@ export const careerProjects: CareerProject[] = [
     },
   },
   {
-    period: "2026.1 — 2026.5",
+    period: "2026.2 — 2026.7",
     title: "大手化粧品企業 ECサイト口コミ機能開発",
     role: "要件整理・UI/UX設計・フロントエンド実装",
     description: [

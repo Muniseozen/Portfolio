@@ -24,7 +24,10 @@ export default function PdfViewer({ src, title }: { src: string; title: string }
         const page = await pdf.getPage(n);
         if (cancelled) return;
         const base = page.getViewport({ scale: 1 });
-        const viewport = page.getViewport({ scale: (container.clientWidth / base.width) * window.devicePixelRatio });
+        // Safari は canvas 1枚あたり約1,670万画素を超えると描画できないため、縦長のページは解像度を上限内に抑える
+        const wanted = (container.clientWidth / base.width) * window.devicePixelRatio;
+        const limit = Math.sqrt(16_000_000 / (base.width * base.height));
+        const viewport = page.getViewport({ scale: Math.min(wanted, limit) });
         const canvas = document.createElement("canvas");
         canvas.width = viewport.width;
         canvas.height = viewport.height;

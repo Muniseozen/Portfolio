@@ -41,6 +41,8 @@ export type Messages = {
     deviceLabels: { pc: string; sp: string };
     viewAll: string;
     sampleNote: string;
+    challengeLabel: string;
+    solutionLabel: string;
   };
   process: {
     intro: string;
@@ -119,6 +121,8 @@ export const messages: Record<Locale, Messages> = {
       deviceLabels: { pc: "PC専用", sp: "SP専用" },
       viewAll: "タップで全体を見る",
       sampleNote: "実際の制作画面は公開できないため、制作実績をもとに、内容を一部変更したサンプルを掲載しています。",
+      challengeLabel: "課題",
+      solutionLabel: "解決",
     },
     process: {
       intro: "一緒に形にしていくまでの流れ。",
@@ -202,6 +206,8 @@ export const messages: Record<Locale, Messages> = {
       deviceLabels: { pc: "Desktop", sp: "Mobile" },
       viewAll: "Tap to view all",
       sampleNote: "The actual production screens can't be made public, so these are samples based on the real work, with some content changed.",
+      challengeLabel: "Challenge",
+      solutionLabel: "Solution",
     },
     process: {
       intro: "How we shape your idea together, step by step.",
