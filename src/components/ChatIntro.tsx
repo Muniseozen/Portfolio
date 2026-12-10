@@ -7,8 +7,8 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-mot
 
 type Paragraph = { text: string }[];
 
-const TYPING_MS = 700; // 「…」を出しておく時間
-const PROMPT_DELAY_MS = 500; // 返信のあと、入力欄に「もっと経歴を聞かせて！」が入るまで
+const TYPING_MS = 450; // 「…」を出しておく時間
+const PROMPT_DELAY_MS = 300; // 返信のあと、入力欄に「もっと経歴を聞かせて！」が入るまで
 
 // 吹き出しの下の角から出る、iMessage のような丸いしっぽ（色は currentColor）
 function Tail({ side, className = "" }: { side: "left" | "right"; className?: string }) {
@@ -30,7 +30,7 @@ function Tail({ side, className = "" }: { side: "left" | "right"; className?: st
  */
 export default function ChatIntro({ question, paragraphs, careerLink }: { question: string; paragraphs: Paragraph[]; careerLink: { href: string; prompt: string } }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -120px 0px" });
+  const inView = useInView(ref, { once: true, margin: "0px 0px -40px 0px" });
   const reduced = useReducedMotion();
   const [replied, setReplied] = useState(false);
   const [typing, setTyping] = useState(false);
@@ -40,7 +40,7 @@ export default function ChatIntro({ question, paragraphs, careerLink }: { questi
   useEffect(() => {
     if (!inView || reduced || replied) return;
     if (!typing) {
-      const t = window.setTimeout(() => setTyping(true), 600);
+      const t = window.setTimeout(() => setTyping(true), 200);
       return () => clearTimeout(t);
     }
     const t = window.setTimeout(() => { setTyping(false); setReplied(true); }, TYPING_MS);
