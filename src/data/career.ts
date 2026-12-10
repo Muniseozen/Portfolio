@@ -204,7 +204,8 @@ export const careerProjects: CareerProject[] = [
     title: "個人開発・UXの学習",
     role: "個人開発・学習",
     description: [
-      { text: "Next.js・TypeScriptでの個人開発（このポートフォリオサイトなど）", href: "/projects/portfolio" },
+      { text: "ポートフォリオサイトの開発", href: "/projects/portfolio" },
+      "トルコ語・日本語の学習iOSアプリ「MOCHIBO」をデザイン中（夫と私の家族が会話できるように、家族向けに制作）",
       "トルコ向けの地震情報・防災ガイドサイトの開発（React・Leaflet、トルコ語／英語対応）",
       "UXとプロジェクトマネジメントの学習（IBM UI/UXデザイナー認定・PMP）",
     ],
@@ -215,7 +216,8 @@ export const careerProjects: CareerProject[] = [
       title: "Personal Projects & UX Study",
       role: "Personal Projects & Study",
       description: [
-        { text: "Personal development with Next.js and TypeScript (including this portfolio site)", href: "/projects/portfolio" },
+        { text: "Building this portfolio site", href: "/projects/portfolio" },
+        "Designing MOCHIBO, an iOS app for learning Turkish and Japanese (made for my own family, so my husband and my family can talk with each other)",
         "Building an earthquake information and disaster safety guide site for Türkiye (React and Leaflet, in Turkish and English)",
         "Studying UX and project management (IBM UI/UX Designer certificate, PMP)",
       ],

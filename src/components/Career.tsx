@@ -275,7 +275,7 @@ export default function Career() {
           <p className="text-zinc-500 text-base max-w-xl mt-2">
             {m.career.tagline}
           </p>
-          <p className="text-sm text-zinc-600 leading-relaxed mt-4 max-w-3xl">
+          <p className="text-sm text-zinc-600 leading-relaxed mt-4">
             {m.career.description}
           </p>
         </motion.div>
