@@ -198,6 +198,7 @@ export const careerProjects: CareerProject[] = [
     role: "個人開発・学習",
     description: [
       "Next.js・TypeScriptでの個人開発（このポートフォリオサイトなど）",
+      "トルコ向けの地震情報・防災ガイドサイトの開発（React・Leaflet、トルコ語／英語対応）",
       "UXとプロジェクトマネジメントの学習（IBM UI/UXデザイナー認定・PMP）",
     ],
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Claude Code"],
@@ -208,6 +209,7 @@ export const careerProjects: CareerProject[] = [
       role: "Personal Projects & Study",
       description: [
         "Personal development with Next.js and TypeScript (including this portfolio site)",
+        "Building an earthquake information and disaster safety guide site for Türkiye (React and Leaflet, in Turkish and English)",
         "Studying UX and project management (IBM UI/UX Designer certificate, PMP)",
       ],
     },
