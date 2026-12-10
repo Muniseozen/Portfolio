@@ -446,9 +446,9 @@ export const projects: Project[] = [
       { title: "Design", tasks: ["視認性と操作性を考慮した画面レイアウト・UIデザイン", "デザインレビューへの対応、開発チームとの仕様調整"] },
     ],
     challenges: [
-      { problem: "結果画面は数字が多く、従業員が「自分は今どういう状態か」をすぐにつかみにくい", solution: "上に総合の判定と大事な数字、下に細かい結果を置き、全体から詳細へ読み進められる構成に" },
-      { problem: "サーベイの種類ごとに測り方が違い、画面ごとに見方が変わると利用者が迷う", solution: "並び順と色の意味を全サーベイで共通にし、画面の型を統一" },
-      { problem: "企業の担当者は、たくさんの数字の中から「どこから対応すればいいか」を見つける必要がある", solution: "対応が必要な数字を赤い枠とラベルで目立たせ、判定は色だけでなくラベルとアイコンでも表示" },
+      { problem: "結果画面は数字が多く、従業員が「自分は今どういう状態か」をすぐにつかみにくい", solution: "総合の判定を最初に見せ、ひと目で今の状態が分かる画面に" },
+      { problem: "サーベイの種類ごとに測り方が違い、画面ごとに見方が変わると利用者が迷う", solution: "一度覚えた見方が、どのサーベイの結果にもそのまま使えるように" },
+      { problem: "企業の担当者は、たくさんの数字の中から「どこから対応すればいいか」を見つける必要がある", solution: "対応が必要な数字だけを強調し、優先順位をすぐ判断できるように" },
     ],
     designRules: [
       "上に総合の判定と大事な数字、下に細かい結果。全体から詳細へ読み進められる構成",
@@ -470,9 +470,9 @@ export const projects: Project[] = [
         { title: "Design", tasks: ["Screen layouts and UI design that balance readability and usability", "Handling design reviews and aligning specs with the development team"] },
       ],
       challenges: [
-        { problem: "The results screens are full of numbers, so employees can't quickly grasp \"how am I doing right now?\"", solution: "Overall assessment and key numbers at the top, details below, so readers move from the big picture to the details" },
-        { problem: "Each survey type measures things differently, and users get lost if every screen reads differently", solution: "Made the order and color meanings common to all surveys, with one shared screen pattern" },
-        { problem: "Company staff need to find \"where to act first\" among many figures", solution: "Numbers that need action stand out with a red border and label, and ratings use labels and icons, not color alone" },
+        { problem: "The results screens are full of numbers, so employees can't quickly grasp \"how am I doing right now?\"", solution: "The overall assessment comes first, so the current state is clear at a glance" },
+        { problem: "Each survey type measures things differently, and users get lost if every screen reads differently", solution: "Once users learn how to read one result, the same reading works for every survey" },
+        { problem: "Company staff need to find \"where to act first\" among many figures", solution: "Only the numbers that need action are highlighted, so priorities are clear right away" },
       ],
       designRules: [
         "Overall assessment and key numbers at the top, detailed results below, so readers move from the big picture to the details",
