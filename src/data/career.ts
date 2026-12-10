@@ -1,6 +1,9 @@
+// 箇条書きの1行。href があれば My Works の詳細ページへのリンクになる（言語の切り替えは表示側で付ける）
+export type CareerItem = string | { text: string; href: string };
+
 export interface ConcurrentProject {
   title: string;
-  description: string | string[];
+  description: string | CareerItem[];
   tech: string[];
 }
 
@@ -8,8 +11,9 @@ export interface CareerProject {
   period: string;
   title: string;
   role: string;
-  description: string | string[];
+  description: string | CareerItem[];
   tech: string[];
+  href?: string; // カード全体に対応する作品の詳細ページ
   type: "compact" | "hero" | "current";
   concurrent?: ConcurrentProject;
   en: Partial<Pick<CareerProject, "period" | "title" | "role" | "description" | "tech" | "concurrent">>; // 英語版で上書きする項目
@@ -118,14 +122,16 @@ export const careerProjects: CareerProject[] = [
       "2025年1月にApp Storeへリリース（会社売却に伴い、その後サービスは停止）",
     ],
     tech: ["Swift", "SwiftUI", "React", "Tailwind CSS", "AWS", "Figma"],
+    href: "/projects/hr-matching-platform",
     type: "hero",
     concurrent: {
-      title: "自社HP・LPの企画・デザイン",
+      title: "HP・LPの企画・デザイン",
       description: [
-        "自社ホームページ",
-        "内定者向けLP",
-        "オランダIT研修LP",
-        "求人バナーの刷新（応募数 約2倍）",
+        { text: "自社ホームページ", href: "/projects/ynp-homepage" },
+        { text: "内定者向けLP", href: "/projects/naitei-lp" },
+        { text: "オランダIT研修LP", href: "/projects/netherlands-lp" },
+        "その他、クライアントのLP",
+        { text: "求人バナーの刷新（応募数 約2倍）", href: "/design/recruit" },
       ],
       tech: ["Figma", "Canva", "HTML / CSS"],
     },
@@ -140,12 +146,13 @@ export const careerProjects: CareerProject[] = [
         "Released on the App Store in January 2025 (the service was later shut down after the company was sold)",
       ],
       concurrent: {
-        title: "Company Website & LP Planning and Design",
+        title: "Website & LP Planning and Design",
         description: [
-          "Company website",
-          "LP for incoming hires",
-          "Netherlands IT training LP",
-          "Recruiting banner redesign (about 2× more applications)",
+          { text: "Company website", href: "/projects/ynp-homepage" },
+          { text: "LP for incoming hires", href: "/projects/naitei-lp" },
+          { text: "Netherlands IT training LP", href: "/projects/netherlands-lp" },
+          "Other client LPs",
+          { text: "Recruiting banner redesign (about 2× more applications)", href: "/design/recruit" },
         ],
         tech: ["Figma", "Canva", "HTML / CSS"],
       },
@@ -166,9 +173,9 @@ export const careerProjects: CareerProject[] = [
     concurrent: {
       title: "同時期のUI/UX設計（2026.2〜7）",
       description: [
-        "物流企業のスタッフ管理システム（管理画面・ダッシュボード）",
-        "メンタルヘルス診断サービスの診断フロー・結果画面",
-        "化粧品ECのキャンペーンLP（月3〜4本）・バナー",
+        { text: "物流企業のスタッフ管理システム（管理画面・ダッシュボード）", href: "/projects/staff-portal" },
+        { text: "メンタルヘルス診断サービスの診断フロー・結果画面", href: "/projects/mental-health-system" },
+        { text: "化粧品ECのキャンペーンLP（月3〜4本）・バナー", href: "/design/campaign" },
       ],
       tech: ["Figma", "Adobe XD", "Photoshop"],
     },
@@ -184,9 +191,9 @@ export const careerProjects: CareerProject[] = [
       concurrent: {
         title: "UI/UX Design in the Same Period (2026.2–7)",
         description: [
-          "Staff management system for a logistics company (admin screens and dashboard)",
-          "Assessment flow and results screens for a mental health service",
-          "Campaign LPs (3–4 a month) and banners for the cosmetics e-commerce site",
+          { text: "Staff management system for a logistics company (admin screens and dashboard)", href: "/projects/staff-portal" },
+          { text: "Assessment flow and results screens for a mental health service", href: "/projects/mental-health-system" },
+          { text: "Campaign LPs (3–4 a month) and banners for the cosmetics e-commerce site", href: "/design/campaign" },
         ],
         tech: ["Figma", "Adobe XD", "Photoshop"],
       },
@@ -197,7 +204,7 @@ export const careerProjects: CareerProject[] = [
     title: "個人開発・UXの学習",
     role: "個人開発・学習",
     description: [
-      "Next.js・TypeScriptでの個人開発（このポートフォリオサイトなど）",
+      { text: "Next.js・TypeScriptでの個人開発（このポートフォリオサイトなど）", href: "/projects/portfolio" },
       "トルコ向けの地震情報・防災ガイドサイトの開発（React・Leaflet、トルコ語／英語対応）",
       "UXとプロジェクトマネジメントの学習（IBM UI/UXデザイナー認定・PMP）",
     ],
@@ -208,7 +215,7 @@ export const careerProjects: CareerProject[] = [
       title: "Personal Projects & UX Study",
       role: "Personal Projects & Study",
       description: [
-        "Personal development with Next.js and TypeScript (including this portfolio site)",
+        { text: "Personal development with Next.js and TypeScript (including this portfolio site)", href: "/projects/portfolio" },
         "Building an earthquake information and disaster safety guide site for Türkiye (React and Leaflet, in Turkish and English)",
         "Studying UX and project management (IBM UI/UX Designer certificate, PMP)",
       ],

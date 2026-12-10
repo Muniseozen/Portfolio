@@ -513,7 +513,7 @@ export type GraphicCategory = {
   key: WorkCategory;
   cover: string; // トップページのカードに使う代表画像
   subtitle: string; // 詳細ページのタイトル上に出す分類（プロジェクトの subtitle と同じ役割）
-  kind: string; // 制作区分：実案件／自主制作／スクール課題
+  kind: string; // 制作区分：実務／実案件／自主制作／スクール課題
   summary: string; // 制作概要
   purpose: string; // 目的：商品購入、イベント申し込み、サービス認知など
   target: string; // ターゲット：年齢層だけでなく、関心や悩みまで
@@ -546,7 +546,7 @@ export const graphicCategories: GraphicCategory[] = [
     key: "recruit",
     cover: "/images/design/recruit-cover.webp",
     subtitle: "Banner / Recruiting",
-    kind: "実案件",
+    kind: "実務",
     summary: "SES企業の求人媒体・アプリ内に掲載する採用バナー15点を制作しました。",
     purpose: "未経験からIT業界への転職を検討している方に、研修制度や働く環境を伝え、求人への関心と応募につなげます。",
     target: "IT業界に興味があり、未経験からキャリアを築きたい女性。仕事内容やスキル習得に不安があり、教育体制や働きやすさを重視する方。",
@@ -561,7 +561,7 @@ export const graphicCategories: GraphicCategory[] = [
     result: "バナー変更後、求人のクリック数が従来の約3倍に増加しました。",
     en: {
       role: "Planning / Design / Production",
-      kind: "Client Work",
+      kind: "Work",
       summary: "Created 15 recruitment banners for an SES (IT staffing) company, published on job boards and in-app job listings.",
       purpose: "Show people considering a move into IT with no prior experience what the training programs and work environment are like, and turn that interest into applications.",
       target: "Women interested in the IT industry who want to build a career from scratch — people uneasy about the work itself or learning new skills, who value strong training and a good place to work.",
@@ -576,7 +576,7 @@ export const graphicCategories: GraphicCategory[] = [
     key: "campaign",
     cover: "/images/design/campaign-cover.webp",
     subtitle: "Banner / E-commerce",
-    kind: "実案件（ブランド名非公開）",
+    kind: "実務（ブランド名非公開）",
     summary:
       "大手化粧品企業のECサイト向けに制作したバナーです。ブランド名は非公開とし、掲載画像の一部をポートフォリオ用に差し替えています。キャンペーン内容やデザインの異なる7企画をピックアップしました。同じブランドの中でも、企画ごとの目的や季節感に合わせて表現を変えています。各企画のPC・スマートフォン向けデザインを紹介します。",
     purpose: "毎月のキャンペーンや商品の魅力を伝え、ECサイトでの購入につなげます。",
@@ -691,7 +691,7 @@ export const graphicCategories: GraphicCategory[] = [
       },
     ],
     en: {
-      kind: "Client Work (brand undisclosed)",
+      kind: "Work (brand undisclosed)",
       role: "Design / Production",
       purpose: "Convey the appeal of each month's campaigns and products, and turn it into purchases on the e-commerce site.",
       intent: [
@@ -708,7 +708,7 @@ export const graphicCategories: GraphicCategory[] = [
     key: "app",
     cover: "/images/design/sns-ad-thumbnail.webp",
     subtitle: "Ad / Social Media",
-    kind: "実案件",
+    kind: "実務",
     summary: "",
     purpose: "Uplyアプリのダウンロード数を増やします。",
     target: "転職を考えている求職者。求人を探す手間を減らしたい人",
@@ -724,7 +724,7 @@ export const graphicCategories: GraphicCategory[] = [
     result: "",
     en: {
       role: "Planning / Design / Production",
-      kind: "Client Work",
+      kind: "Work",
       purpose: "Drive downloads of the Uply app",
       target: "Job seekers considering a career change who want to spend less time searching for jobs",
       placement: "Social media ads such as Instagram / 1080×1350",

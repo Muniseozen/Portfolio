@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { careerProjects, type CareerProject, type ConcurrentProject } from "@/data/career";
+import { careerProjects, type CareerItem, type CareerProject, type ConcurrentProject } from "@/data/career";
 import NumberRain from "@/components/NumberRain";
 import { useLocale } from "@/i18n/LocaleContext";
-import { localize } from "@/i18n/messages";
+import { localize, localePath } from "@/i18n/messages";
 
 /* ─── Date dot on the timeline ─── */
 
@@ -33,9 +34,28 @@ function DateDot({ date, isCurrent }: { date: string; isCurrent?: boolean }) {
   );
 }
 
+/* ─── 箇条書きの1行（作品があればその詳細ページへのリンク） ─── */
+
+function ItemText({ item }: { item: CareerItem }) {
+  const { locale } = useLocale();
+  if (typeof item === "string") return <span>{item}</span>;
+  return (
+    <Link
+      href={localePath(locale, item.href)}
+      className="underline decoration-[#a8305f]/30 underline-offset-4 transition-colors duration-200 hover:text-[#a8305f] hover:decoration-[#a8305f]"
+    >
+      {item.text}
+      <span aria-hidden className="ml-1 text-[#a8305f]">→</span>
+    </Link>
+  );
+}
+
+const itemKey = (item: CareerItem) => (typeof item === "string" ? item : item.text);
+
 /* ─── Project card ─── */
 
 function ProjectCard({ project }: { project: CareerProject }) {
+  const { m, locale } = useLocale();
   const isHero = project.type === "hero";
   const isCurrent = project.type === "current";
 
@@ -60,9 +80,9 @@ function ProjectCard({ project }: { project: CareerProject }) {
       {Array.isArray(project.description) ? (
         <ul className="mt-1 space-y-0.5">
           {project.description.map((item) => (
-            <li key={item} className="text-sm text-zinc-600 flex items-start gap-1.5">
+            <li key={itemKey(item)} className="text-sm text-zinc-600 flex items-start gap-1.5">
               <span className="gradient-text mt-0.5 shrink-0">▸</span>
-              <span>{item}</span>
+              <ItemText item={item} />
             </li>
           ))}
         </ul>
@@ -76,6 +96,15 @@ function ProjectCard({ project }: { project: CareerProject }) {
           </span>
         ))}
       </div>
+      {project.href && (
+        <Link
+          href={localePath(locale, project.href)}
+          className="group mt-2 inline-flex items-center gap-1 text-sm font-medium text-[#a8305f] hover:underline underline-offset-4"
+        >
+          {m.career.viewWork}
+          <span aria-hidden className="transition-transform duration-200 ease-out group-hover:translate-x-0.5">→</span>
+        </Link>
+      )}
     </div>
   );
 }
@@ -89,9 +118,9 @@ function ConcurrentCard({ project }: { project: ConcurrentProject }) {
       {Array.isArray(project.description) ? (
         <ul className="mt-1 space-y-0.5">
           {project.description.map((item) => (
-            <li key={item} className="text-sm text-zinc-600 flex items-start gap-1.5">
+            <li key={itemKey(item)} className="text-sm text-zinc-600 flex items-start gap-1.5">
               <span className="text-[#e88560] mt-0.5 shrink-0">▸</span>
-              <span>{item}</span>
+              <ItemText item={item} />
             </li>
           ))}
         </ul>

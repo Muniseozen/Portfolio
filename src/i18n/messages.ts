@@ -48,6 +48,7 @@ export type Messages = {
     tagline: string;
     description: string;
     concurrent: string;
+    viewWork: string;
   };
   contact: {
     tagline: string;
@@ -123,6 +124,7 @@ export const messages: Record<Locale, Messages> = {
       description:
         "テレビ番組制作のADを経て、2023年に未経験でIT業界に入りました。株式会社YNPでの約3年間は、自社サービスの企画・要件定義やチームの進行管理といったPdMの役割を担いながら、iOSアプリ（SwiftUI）とWeb管理画面（React）のUI/UX設計と実装を自分で行ってきました。クライアント案件では、ECサイトの機能開発や業務システムの画面デザインも担当しました。現在は個人開発をしながら、UXとプロジェクトマネジメントを学んでいます。",
       concurrent: "同時進行",
+      viewWork: "作品を見る",
     },
     contact: {
       tagline: "お仕事のご相談は、こちらからどうぞ。",
@@ -196,6 +198,7 @@ export const messages: Record<Locale, Messages> = {
       description:
         "After working as an assistant director in TV production, I moved into IT in 2023 with no prior experience. During about three years at YNP Inc., I took on a PdM role for our own service — planning, defining requirements, and running the team — while designing and building the UI/UX of an iOS app (SwiftUI) and a web admin system (React) myself. On client projects, I also built features for an e-commerce site and designed screens for business systems. Today I'm working on personal projects while studying UX and project management.",
       concurrent: "in parallel",
+      viewWork: "View work",
     },
     contact: {
       tagline: "For project inquiries, feel free to reach out here.",

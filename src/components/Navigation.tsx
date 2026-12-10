@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import LanguageToggle from "@/components/LanguageToggle";
 import SoundToggle from "@/components/SoundToggle";
 import { useLocale } from "@/i18n/LocaleContext";
@@ -17,6 +18,10 @@ function buildNavLinks(homeHref: string, locale: Locale) {
     { href: `${homeHref}#contact`, label: "Contact" },
   ];
 }
+
+// サイトに最初に入ったページ（言語の /en は除いて比べる）。ここと違うページにいれば、サイト内を移動してきたので Back で前のページに戻れる
+let firstPath: string | null = null;
+const stripLocale = (path: string) => path.replace(/^\/en(?=\/|$)/, "") || "/";
 
 interface NavigationProps {
   variant?: "home" | "detail";
@@ -47,6 +52,20 @@ export default function Navigation({ variant = "home", backHash }: NavigationPro
   const { locale } = useLocale();
   const homeHref = locale === "en" ? "/en" : "/";
   const navLinks = buildNavLinks(homeHref, locale);
+  const pathname = usePathname();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (firstPath === null) firstPath = stripLocale(pathname);
+  }, [pathname]);
+
+  // サイト内から来たときは前のページへ（スクロール位置も戻る）。直接開いたときだけトップの該当セクションへ
+  const handleBack = (e: React.MouseEvent) => {
+    if (firstPath !== null && firstPath !== stripLocale(pathname)) {
+      e.preventDefault();
+      router.back();
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -64,15 +83,21 @@ export default function Navigation({ variant = "home", backHash }: NavigationPro
     >
       <div className="px-6">
         <div className="mx-auto max-w-5xl py-4 flex items-center justify-between">
-          {/* Logo */}
-          <Link href={homeHref} className="flex items-center gap-2 group">
-            <span className="relative flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-[#a8305f] via-[#d4567e] to-[#e88560] shadow-sm group-hover:shadow-md transition-shadow">
-              <span className="text-sm font-black text-white tracking-tight">M</span>
-            </span>
-            <span className="text-sm font-bold text-zinc-900 hidden sm:block md:hidden lg:block">
-              Munise<span className="text-zinc-500 font-normal ml-1.5">/ Portfolio</span>
-            </span>
+          {/* 左上：トップはロゴ、詳細ページは Back */}
+          {variant === "detail" ? (
+            <Link
+              href={backHash ? `${homeHref}#${backHash}` : homeHref}
+              onClick={handleBack}
+              className="group h-8 flex items-center gap-2 text-sm font-medium text-zinc-600 hover:text-zinc-900 transition-colors duration-300"
+            >
+              <span aria-hidden className="transition-transform duration-200 ease-out group-hover:-translate-x-0.5">&larr;</span>
+              <span>Back</span>
+            </Link>
+          ) : (
+          <Link href={homeHref} className="h-8 flex items-center text-sm font-bold text-zinc-900">
+            Munise<span className="text-zinc-500 font-normal ml-1.5">/ Portfolio</span>
           </Link>
+          )}
 
           {variant === "home" ? (
             <>
@@ -103,16 +128,7 @@ export default function Navigation({ variant = "home", backHash }: NavigationPro
               </div>
             </>
           ) : (
-            <div className="flex items-center gap-6">
-              <LanguageToggle />
-              <Link
-                href={backHash ? `${homeHref}#${backHash}` : homeHref}
-                className="text-sm text-zinc-500 hover:text-zinc-900 transition-colors duration-300 flex items-center gap-2"
-              >
-                <span>&larr;</span>
-                <span>Back</span>
-              </Link>
-            </div>
+            <LanguageToggle />
           )}
         </div>
       </div>
