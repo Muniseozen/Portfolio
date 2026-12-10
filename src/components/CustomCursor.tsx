@@ -50,7 +50,8 @@ export default function CustomCursor() {
 
     const handlePointerOver = (e: MouseEvent) => {
       const t = e.target as HTMLElement;
-      const hit = t.tagName === "A" || t.tagName === "BUTTON" || t.closest("a") || t.closest("button");
+      // リンク・ボタンと、data-cursor="click" の要素（About の社員証など、クリックできる div）の上では輪を大きくする
+      const hit = t.tagName === "A" || t.tagName === "BUTTON" || t.closest("a") || t.closest("button") || t.closest('[data-cursor="click"]');
       isHover.set(hit ? 1 : 0);
     };
 

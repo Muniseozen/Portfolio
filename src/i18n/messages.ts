@@ -24,6 +24,9 @@ export type Messages = {
     chatQuestion: string;
     selfIntroParagraphs: Paragraph[];
     careerPrompt: string;
+    badgeFacts: { label: string; value: string }[]; // 社員証の裏面
+    flipHint: string;
+    unflipHint: string;
   };
   skills: {
     tagline: string;
@@ -89,6 +92,15 @@ export const messages: Record<Locale, Messages> = {
         [{ text: "好奇心を忘れずに、新しい技術やデザインにも積極的に挑戦しています。" }],
       ],
       careerPrompt: "もっと経歴を聞かせて！",
+      badgeFacts: [
+        { label: "出身", value: "トルコ・アンタルヤ" },
+        { label: "来日", value: "18歳のとき" },
+        { label: "話せる言葉", value: "トルコ語・日本語・英語" },
+        { label: "趣味", value: "旅行・水泳・料理" },
+        { label: "好きなもの", value: "ねこ・チーズケーキ・海" },
+      ],
+      flipHint: "クリックで裏返す",
+      unflipHint: "クリックで表に戻す",
     },
     skills: {
       tagline: "できることと、普段使っているツール。",
@@ -163,6 +175,15 @@ export const messages: Record<Locale, Messages> = {
         [{ text: "Never losing my curiosity, I keep taking on new technologies and design challenges." }],
       ],
       careerPrompt: "Tell me more about your career!",
+      badgeFacts: [
+        { label: "From", value: "Antalya, Türkiye" },
+        { label: "Came to Japan", value: "At 18" },
+        { label: "Languages", value: "Turkish, Japanese, English" },
+        { label: "Hobbies", value: "Travel, swimming, cooking" },
+        { label: "Favorites", value: "Cats, cheesecake, the sea" },
+      ],
+      flipHint: "Click to flip",
+      unflipHint: "Click to flip back",
     },
     skills: {
       tagline: "What I can do, and the tools I use every day.",
