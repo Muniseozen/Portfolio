@@ -111,17 +111,17 @@ function ConcurrentCard({ project }: { project: ConcurrentProject }) {
 
 /* ─── Desktop timeline item ─── */
 
-function DesktopTimelineItem({ project, index, isLast }: { project: CareerProject; index: number; isLast: boolean }) {
+function DesktopTimelineItem({ project, index }: { project: CareerProject; index: number }) {
   const isCurrent = project.type === "current";
   const { m } = useLocale();
 
   return (
     <>
-      {/* Start date row */}
-      <div className="grid grid-cols-[1fr_48px_1fr] items-center">
+      {/* Period row */}
+      <div className="grid grid-cols-[1fr_48px_1fr] items-center pt-6">
         <div />
         <div className="flex justify-center">
-          <DateDot date={project.startDate} />
+          <DateDot date={project.period} isCurrent={isCurrent} />
         </div>
         <div />
       </div>
@@ -138,8 +138,8 @@ function DesktopTimelineItem({ project, index, isLast }: { project: CareerProjec
               transition={{ duration: 0.5, delay: index * 0.15 + 0.2 }}
               className="w-full"
             >
+              <p className="text-xs font-mono text-zinc-500 text-right mb-1 italic">{m.career.concurrent}</p>
               <ConcurrentCard project={project.concurrent} />
-              <p className="text-xs font-mono text-zinc-500 text-right mt-1.5 italic">{m.career.concurrent}</p>
             </motion.div>
           )}
         </div>
@@ -167,35 +167,25 @@ function DesktopTimelineItem({ project, index, isLast }: { project: CareerProjec
         </div>
       </div>
 
-      {/* End date (last item only) */}
-      {isLast && (
-        <div className="grid grid-cols-[1fr_48px_1fr] items-center">
-          <div />
-          <div className="flex justify-center">
-            <DateDot date={project.endDate} isCurrent={isCurrent} />
-          </div>
-          <div />
-        </div>
-      )}
     </>
   );
 }
 
 /* ─── Mobile timeline item ─── */
 
-function MobileTimelineItem({ project, index, isLast }: { project: CareerProject; index: number; isLast: boolean }) {
+function MobileTimelineItem({ project, index }: { project: CareerProject; index: number }) {
   const isCurrent = project.type === "current";
   const { m } = useLocale();
 
   return (
     <>
-      {/* Start date */}
+      {/* Period */}
       <div className="grid grid-cols-[32px_1fr] items-center">
         <div className="flex justify-center">
           <div className={`w-3 h-3 rounded-full border-2 ${isCurrent ? "border-emerald-500 bg-emerald-100" : "border-[#d4567e] bg-white"} z-10`} />
         </div>
         <span className={`text-xs font-mono font-semibold ${isCurrent ? "text-emerald-700" : "text-[#a8305f]"}`}>
-          {project.startDate}
+          {project.period}
         </span>
       </div>
 
@@ -227,17 +217,6 @@ function MobileTimelineItem({ project, index, isLast }: { project: CareerProject
         </div>
       </div>
 
-      {/* End date (last item only) */}
-      {isLast && (
-        <div className="grid grid-cols-[32px_1fr] items-center">
-          <div className="flex justify-center">
-            <div className={`w-3 h-3 rounded-full border-2 ${isCurrent ? "border-emerald-500 bg-emerald-100" : "border-[#d4567e] bg-white"} z-10`} />
-          </div>
-          <span className={`text-xs font-mono font-semibold ${isCurrent ? "text-emerald-700" : "text-[#a8305f]"}`}>
-            {project.endDate}
-          </span>
-        </div>
-      )}
     </>
   );
 }
@@ -246,7 +225,8 @@ function MobileTimelineItem({ project, index, isLast }: { project: CareerProject
 
 export default function Career() {
   const { m, locale } = useLocale();
-  const items = careerProjects.map((p) => localize(p, locale));
+  // 新しい順に並べる
+  const items = careerProjects.map((p) => localize(p, locale)).reverse();
 
   return (
     <section id="career" className="py-6 px-6 relative overflow-hidden">
@@ -278,7 +258,6 @@ export default function Career() {
               key={project.period}
               project={project}
               index={index}
-              isLast={index === items.length - 1}
             />
           ))}
         </div>
@@ -290,7 +269,6 @@ export default function Career() {
               key={project.period}
               project={project}
               index={index}
-              isLast={index === items.length - 1}
             />
           ))}
         </div>

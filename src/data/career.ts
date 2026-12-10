@@ -6,15 +6,13 @@ export interface ConcurrentProject {
 
 export interface CareerProject {
   period: string;
-  startDate: string;
-  endDate: string;
   title: string;
   role: string;
   description: string | string[];
   tech: string[];
   type: "compact" | "hero" | "current";
   concurrent?: ConcurrentProject;
-  en: Partial<Pick<CareerProject, "period" | "endDate" | "title" | "role" | "description" | "tech" | "concurrent">>; // 英語版で上書きする項目
+  en: Partial<Pick<CareerProject, "period" | "title" | "role" | "description" | "tech" | "concurrent">>; // 英語版で上書きする項目
 }
 
 export interface Certification {
@@ -24,16 +22,15 @@ export interface Certification {
   en?: Partial<Pick<Certification, "name" | "detail">>; // 英語版で上書きする項目
 }
 
+// 古い順に書く（Career ページでは新しい順に並べ替えて表示する）。内容は職務経歴書（2026年12月9日版）に合わせる
 export const careerProjects: CareerProject[] = [
   {
-    period: "2020.1 — 2021.12",
-    startDate: "2020.1",
-    endDate: "2021.12",
+    period: "2021.1 — 2022.12",
     title: "テレビ番組制作",
-    role: "アシスタント ディレクター",
+    role: "アシスタントディレクター",
     description: [
-      "特別番組・スペシャル番組を中心に、企画・台本作成から撮影・編集まで担当",
-      "関係者との調整・制作工程の進行管理",
+      "特別番組を中心に、企画・台本作成から撮影・編集までを担当",
+      "多くの関係者と調整し、放送日に向けて制作を進行",
     ],
     tech: ["番組制作", "台本作成", "撮影", "動画編集", "進行管理"],
     type: "compact",
@@ -42,19 +39,17 @@ export const careerProjects: CareerProject[] = [
       role: "Assistant Director",
       description: [
         "Worked mainly on special programs, from planning and scriptwriting to filming and editing",
-        "Coordinated with stakeholders and managed the production schedule",
+        "Coordinated with many stakeholders and kept production on track for each air date",
       ],
       tech: ["TV Production", "Scriptwriting", "Filming", "Video Editing", "Production Management"],
     },
   },
   {
-    period: "2023.2 — 2023.4",
-    startDate: "2023.2",
-    endDate: "2023.4",
+    period: "2023.2 — 2023.5",
     title: "請求書自動発行システム マニュアル整備・テスト",
-    role: "QAエンジニア",
+    role: "マニュアル作成・テスト",
     description: [
-      "大手企業向け請求書自動発行システムの操作・運用マニュアル作成",
+      "お客様先に常駐し、大手企業向け請求書自動発行システムの操作・運用マニュアルを作成",
       "システムテストの実施、不具合修正後の再テスト",
     ],
     tech: ["JavaScript", "HTML5", "Excel", "Notion"],
@@ -66,9 +61,9 @@ export const careerProjects: CareerProject[] = [
     },
     en: {
       title: "Invoice Automation System: Manuals & Testing",
-      role: "QA Engineer",
+      role: "Manuals & Testing",
       description: [
-        "Wrote operation manuals for an enterprise invoice automation system",
+        "Worked on-site at the client and wrote operation manuals for an enterprise invoice automation system",
         "Ran system tests and retested after bug fixes",
       ],
       concurrent: {
@@ -80,31 +75,29 @@ export const careerProjects: CareerProject[] = [
   },
   {
     period: "2023.5 — 2024.4",
-    startDate: "2023.5",
-    endDate: "2024.4",
-    title: "My Closet（インフルエンサー向け中古販売アプリ）",
-    role: "PM / UI/UXデザイナー / iOSエンジニア",
+    title: "My Closet（インフルエンサー向けフリマアプリ）",
+    role: "リーダー・UI/UX設計・iOS実装",
     description: [
-      "開発部長として、開発体制の構築・プロジェクト管理・技術方針の策定を担当",
-      "FigmaによるUI/UX設計、SwiftUIによるiOS実装",
-      "Cognitoによる認証、WebSocketによるリアルタイム通信の実装",
-      "企画からApp Storeリリース・保守運用まで一貫して担当",
+      "2023年7月に開発部門を立ち上げ、開発ルールやGitHub・タスク管理ツールを整備",
+      "出品→購入→決済の取引フローと、決済画面のUIを設計",
+      "SwiftUIでログイン・ホーム・マイページ・クーポン画面を実装",
+      "経営判断により、リリース前に開発を中断",
     ],
-    tech: ["Swift", "SwiftUI", "AWS Lambda", "Cognito", "MySQL", "Figma"],
-    type: "hero",
+    tech: ["Swift", "SwiftUI", "Figma", "GitHub"],
+    type: "compact",
     concurrent: {
       title: "侍エンジニア アプリ開発コース（6ヶ月）",
       description: "iOS開発・AWSバックエンド構築を体系的に習得しました。",
       tech: ["Swift", "Swift Data", "AWS Lambda", "API Gateway", "MySQL", "S3"],
     },
     en: {
-      title: "My Closet (Secondhand Marketplace App for Influencers)",
-      role: "PM / UI/UX Designer / iOS Engineer",
+      title: "My Closet (Marketplace App for Influencers)",
+      role: "Lead, UI/UX Design & iOS Development",
       description: [
-        "As head of development, built the team, managed the project, and set the technical direction",
-        "UI/UX design in Figma and iOS implementation in SwiftUI",
-        "Implemented authentication with Cognito and real-time messaging with WebSocket",
-        "Owned the project from planning to App Store release and maintenance",
+        "Launched the development department in July 2023 and set up dev rules, GitHub, and task management",
+        "Designed the listing → purchase → payment flow and the payment screen UI",
+        "Built the login, home, My Page, and coupon screens in SwiftUI",
+        "Development was paused before release by a management decision",
       ],
       concurrent: {
         title: "SAMURAI ENGINEER App Development Course (6 months)",
@@ -114,135 +107,109 @@ export const careerProjects: CareerProject[] = [
     },
   },
   {
-    period: "2024.5 — 2025.9",
-    startDate: "2024.5",
-    endDate: "2025.9",
-    title: "Uply（人材マッチングアプリ）",
-    role: "PM / UI/UXデザイナー / iOSエンジニア",
+    period: "2024.5 — 2026.1",
+    title: "Uply（人材マッチングサービス）",
+    role: "PdM・UI/UX設計・実装",
     description: [
-      "要件定義・FigmaによるUI/UX設計からApp Storeリリースまで担当",
-      "SwiftUIによるiOSアプリの設計・実装、AWSとのAPI連携",
-      "リリース後の保守運用・継続的な機能改善",
+      "自社サービスの企画・要件定義から、6名のチームの進行管理までを担当",
+      "Figmaでユーザーフロー・UIを設計し、ユーザビリティテストの結果をもとに改善",
+      "SwiftUIで求職者向けiOSアプリを、React・Viteで企業向けWeb管理システムを実装",
+      "生成AI（Claude Code）をチームに導入し、未経験メンバーの育成も担当",
+      "2025年1月にApp Storeへリリース（会社売却に伴い、その後サービスは停止）",
     ],
-    tech: ["Swift", "SwiftUI", "AWS Lambda", "MySQL", "Figma"],
+    tech: ["Swift", "SwiftUI", "React", "Tailwind CSS", "AWS", "Figma"],
     type: "hero",
     concurrent: {
-      title: "HP・LP制作（4件）",
+      title: "自社HP・LPの企画・デザイン",
       description: [
-        "自社HP制作",
-        "内定者向けLP制作",
-        "オランダLP制作",
-        "クライアントLP制作",
+        "自社ホームページ",
+        "内定者向けLP",
+        "オランダIT研修LP",
+        "求人バナーの刷新（応募数 約2倍）",
       ],
-      tech: ["HTML / CSS", "JavaScript", "Figma"],
+      tech: ["Figma", "Canva", "HTML / CSS"],
     },
     en: {
-      title: "Uply (HR Matching App)",
-      role: "PM / UI/UX Designer / iOS Engineer",
+      title: "Uply (HR Matching Service)",
+      role: "PdM, UI/UX Design & Development",
       description: [
-        "Owned requirements and UI/UX design in Figma through App Store release",
-        "Designed and built the iOS app in SwiftUI, integrated with AWS APIs",
-        "Maintenance and continuous improvement after release",
+        "Owned planning and requirements for our own service, and ran a team of six",
+        "Designed user flows and UI in Figma, and improved them based on usability tests",
+        "Built the job-seeker iOS app in SwiftUI and the employer web admin system in React and Vite",
+        "Introduced generative AI (Claude Code) to the team and mentored members new to development",
+        "Released on the App Store in January 2025 (the service was later shut down after the company was sold)",
       ],
       concurrent: {
-        title: "Website & LP Production (4 projects)",
+        title: "Company Website & LP Planning and Design",
         description: [
           "Company website",
           "LP for incoming hires",
-          "Netherlands program LP",
-          "Client LP",
+          "Netherlands IT training LP",
+          "Recruiting banner redesign (about 2× more applications)",
         ],
-        tech: ["HTML / CSS", "JavaScript", "Figma"],
+        tech: ["Figma", "Canva", "HTML / CSS"],
       },
-    },
-  },
-  {
-    period: "2025.10 — 2026.1",
-    startDate: "2025.10",
-    endDate: "2026.1",
-    title: "Uply 企業向けWeb管理システム",
-    role: "PM / UI/UXデザイナー / フロントエンド",
-    description: [
-      "アプリと連携する企業向け管理画面の設計・実装",
-      "React・Vite・React Routerで構築、Cognitoによる認証・WebSocketによるリアルタイム通信を実装",
-      "技術選定・コードレビュー・進行・品質管理",
-    ],
-    tech: ["React", "Vite", "Tailwind CSS", "AWS Lambda", "Figma"],
-    type: "compact",
-    en: {
-      title: "Uply Employer Web Admin System",
-      role: "PM / UI/UX Designer / Frontend",
-      description: [
-        "Designed and built the employer admin screens that connect with the app",
-        "Built with React, Vite, and React Router; implemented Cognito authentication and real-time messaging with WebSocket",
-        "Tech selection, code review, and progress and quality management",
-      ],
     },
   },
   {
     period: "2026.1 — 2026.5",
-    startDate: "2026.1",
-    endDate: "2026.5",
     title: "大手化粧品企業 ECサイト口コミ機能開発",
-    role: "フロントエンドエンジニア（リーダー）",
+    role: "要件整理・UI/UX設計・フロントエンド実装",
     description: [
-      "口コミの投稿・一覧・詳細画面と、マイページの口コミ管理機能のUI/UX設計",
-      "HTML・CSS・JavaScriptによるフロントエンド実装",
-      "テストケース作成、単体テスト・結合テストの実施",
+      "クライアントとSlack・Backlogで直接やり取りし、仕様を確認しながら要件を整理",
+      "口コミの投稿・一覧・詳細画面と、マイページの口コミ管理機能をFigmaで設計",
+      "HTML・CSS・JavaScriptで実装し、OpenAPI仕様書をもとにAPIと連携",
+      "実装を予定より1週間早く終え、本番リリース",
     ],
-    tech: ["HTML", "CSS", "JavaScript", "Git", "Backlog", "Figma"],
+    tech: ["JavaScript", "HTML / CSS", "OpenAPI", "Git", "Backlog", "Figma"],
     type: "compact",
     concurrent: {
-      title: "メンタルヘルス管理システム（2026.3〜5）",
-      description: "ストレスチェックや各種サーベイの結果画面の情報設計・ワイヤーフレーム・UIデザインを担当しました。",
-      tech: ["Figma"],
+      title: "同時期のUI/UX設計（2026.2〜7）",
+      description: [
+        "物流企業のスタッフ管理システム（管理画面・ダッシュボード）",
+        "メンタルヘルス診断サービスの診断フロー・結果画面",
+        "化粧品ECのキャンペーンLP（月3〜4本）・バナー",
+      ],
+      tech: ["Figma", "Adobe XD", "Photoshop"],
     },
     en: {
       title: "Major Cosmetics Brand: E-commerce Review Feature",
-      role: "Frontend Engineer (Lead)",
+      role: "Requirements, UI/UX Design & Frontend",
       description: [
-        "UI/UX design for posting, listing, and viewing reviews, plus review management in My Page",
-        "Frontend implementation in HTML, CSS, and JavaScript",
-        "Wrote test cases and ran unit and integration tests",
+        "Worked directly with the client on Slack and Backlog to clarify specs and requirements",
+        "Designed posting, listing, and detail screens for reviews, plus review management in My Page, in Figma",
+        "Built it in HTML, CSS, and JavaScript, integrating with the API from the OpenAPI spec",
+        "Finished implementation a week ahead of schedule and released it to production",
       ],
       concurrent: {
-        title: "Mental Health Management System (2026.3–5)",
-        description: "Handled information design, wireframes, and UI design for the results screens of stress checks and other surveys.",
-        tech: ["Figma"],
+        title: "UI/UX Design in the Same Period (2026.2–7)",
+        description: [
+          "Staff management system for a logistics company (admin screens and dashboard)",
+          "Assessment flow and results screens for a mental health service",
+          "Campaign LPs (3–4 a month) and banners for the cosmetics e-commerce site",
+        ],
+        tech: ["Figma", "Adobe XD", "Photoshop"],
       },
     },
   },
   {
-    period: "2026.2 — 2026.7",
-    startDate: "2026.2",
-    endDate: "2026.7",
-    title: "大手化粧品企業 ECサイトのキャンペーンLP・バナー制作",
-    role: "UXエンジニア",
+    period: "2026.8 — 現在",
+    title: "個人開発・UXの学習",
+    role: "個人開発・学習",
     description: [
-      "毎月のキャンペーンに合わせたLPの構成・デザイン",
-      "定期更新バナーの制作",
-      "関係部署との制作調整・修正対応",
+      "Next.js・TypeScriptでの個人開発（このポートフォリオサイトなど）",
+      "UXとプロジェクトマネジメントの学習（IBM UI/UXデザイナー認定・PMP）",
     ],
-    tech: ["Adobe XD", "Figma"],
-    type: "compact",
-    concurrent: {
-      title: "大手物流企業向けスタッフ管理システム（2026.5〜6）",
-      description: "情報設計・画面遷移・ワイヤーフレームから、管理画面・ダッシュボードのUIデザインまで担当しました。",
-      tech: ["Photoshop", "Figma"],
-    },
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Claude Code"],
+    type: "current",
     en: {
-      title: "Major Cosmetics Brand: Campaign LPs & Banners",
-      role: "UX Engineer",
+      period: "2026.8 — Now",
+      title: "Personal Projects & UX Study",
+      role: "Personal Projects & Study",
       description: [
-        "Structure and design of LPs for each month's campaign",
-        "Regularly updated banners",
-        "Coordinated production with related departments and handled revisions",
+        "Personal development with Next.js and TypeScript (including this portfolio site)",
+        "Studying UX and project management (IBM UI/UX Designer certificate, PMP)",
       ],
-      concurrent: {
-        title: "Staff Management System for a Major Logistics Company (2026.5–6)",
-        description: "Handled information design, screen flows, and wireframes through UI design of the admin screens and dashboard.",
-        tech: ["Photoshop", "Figma"],
-      },
     },
   },
 ];

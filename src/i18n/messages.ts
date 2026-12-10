@@ -119,9 +119,9 @@ export const messages: Record<Locale, Messages> = {
       ],
     },
     career: {
-      tagline: "4年間の成長軌跡。",
+      tagline: "テレビ制作から、プロダクトづくりへ。",
       description:
-        "テレビ制作会社でのAD経験（2020〜2021年）を経て、2023年にIT業界へ未経験転職しました。マニュアル作成・テストを経験後、自ら開発部門の立ち上げを発案・提案し、承認を獲得しました。開発部長としてゼロから6名のチームを組成し、iOSアプリを2本リリースしました。その後は、アプリと連携する企業向けWeb管理システムの開発や、大手化粧品企業ECサイトの口コミ機能開発・UI/UXデザインを担当しました。PM・デザイン・開発の三刀流と、開発部門の立ち上げ経験が最大の強みです。",
+        "テレビ番組制作のADを経て、2023年に未経験でIT業界に入りました。株式会社YNPでの約3年間は、自社サービスの企画・要件定義やチームの進行管理といったPdMの役割を担いながら、iOSアプリ（SwiftUI）とWeb管理画面（React）のUI/UX設計と実装を自分で行ってきました。クライアント案件では、ECサイトの機能開発や業務システムの画面デザインも担当しました。現在は個人開発をしながら、UXとプロジェクトマネジメントを学んでいます。",
       concurrent: "同時進行",
     },
     contact: {
@@ -192,9 +192,9 @@ export const messages: Record<Locale, Messages> = {
       ],
     },
     career: {
-      tagline: "A four-year journey of growth.",
+      tagline: "From TV production to building products.",
       description:
-        "After starting my career in Japanese TV production as an assistant director (2020–2021), I transitioned into IT in 2023 with no prior experience. I began in technical documentation and testing, then proposed and launched a new development department — getting executive approval, building a team of six from scratch as head of development, and shipping two iOS apps to the App Store. After that, I developed an employer web admin system connected to the app, and worked on a review feature and UI/UX design for a major cosmetics brand's e-commerce site. My greatest strengths are this triple capability across PM, design, and engineering, plus hands-on experience founding a development department.",
+        "After working as an assistant director in TV production, I moved into IT in 2023 with no prior experience. During about three years at YNP Inc., I took on a PdM role for our own service — planning, defining requirements, and running the team — while designing and building the UI/UX of an iOS app (SwiftUI) and a web admin system (React) myself. On client projects, I also built features for an e-commerce site and designed screens for business systems. Today I'm working on personal projects while studying UX and project management.",
       concurrent: "in parallel",
     },
     contact: {
