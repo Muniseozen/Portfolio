@@ -75,7 +75,7 @@ export type Messages = {
 export const messages: Record<Locale, Messages> = {
   ja: {
     hero: {
-      intro: "アイデアを、使いやすさに。デザインを、動くプロダクトに。\nユーザー視点と開発視点の両方から、より良い体験を設計します。",
+      intro: "アイデアをデザインに、デザインを動くプロダクトに。\n使う人にも、つくる人にもやさしい設計を心がけています。",
       avatarLabel: "アバター。マウスを動かすと目線が追いかけ、クリックすると手を振ります",
     },
     about: {
@@ -83,9 +83,9 @@ export const messages: Record<Locale, Messages> = {
       selfIntroParagraphs: [
         [{ text: "はじめまして、Munise（むにせ）です。" }],
         [{ text: "18歳のときに大学進学をきっかけにトルコから来日しました。テレビ制作の仕事を経てIT業界に入り、現在はUI/UXデザインを軸に、WebやiOSアプリの設計・開発に携わっています。" }],
-        [{ text: "私の強みは、デザインと開発の両方の視点を持っていることです。ユーザーの課題やサービスの目的を整理し、使いやすさと実装のしやすさを考慮したデザインを心がけています。" }],
+        [{ text: "大切にしているのは、デザインと開発の両方の視点から考えることです。ユーザーの課題やサービスの目的を整理し、使いやすさと実装のしやすさの両立を意識しています。" }],
         [{ text: "新しいアイデアを考えることはもちろん、実際に形にすることも好きです。企画や要件整理からデザイン、実装まで、チームと連携しながらプロダクトづくりに取り組んできました。" }],
-        [{ text: "好奇心を大切にしながら、新しい技術やデザインにも積極的に挑戦しています。" }],
+        [{ text: "好奇心を忘れずに、新しい技術やデザインにも積極的に挑戦しています。" }],
       ],
       careerPrompt: "もっと経歴を聞かせて！",
     },
@@ -98,7 +98,7 @@ export const messages: Record<Locale, Messages> = {
       ],
     },
     projects: {
-      tagline: "これまでに手がけた、Web・アプリ・グラフィック。",
+      tagline: "これまでに手がけた、アプリ・Web・グラフィック。",
       workLabel: "実務",
       personalLabel: "個人",
       graphicCategories: { recruit: "求人バナー", app: "SNS広告", campaign: "ECバナー" },
@@ -148,7 +148,7 @@ export const messages: Record<Locale, Messages> = {
   },
   en: {
     hero: {
-      intro: "Ideas into ease of use. Designs into working products.\nI design better experiences from both the user's and the developer's point of view.",
+      intro: "Ideas into design, and design into working products.\nI aim for designs that are kind to both the people who use them and the people who build them.",
       avatarLabel: "Avatar. Its eyes follow your mouse, and it waves when you click",
     },
     about: {
@@ -156,9 +156,9 @@ export const messages: Record<Locale, Messages> = {
       selfIntroParagraphs: [
         [{ text: "Hi, I'm Munise." }],
         [{ text: "I moved to Japan from Turkey at 18 to attend university. After working in TV production, I moved into IT, and today I design and build web and iOS apps with UI/UX design at the core." }],
-        [{ text: "My strength is seeing things from both the design and the development side. I clarify users' problems and the purpose of the service, and aim for designs that are easy to use and easy to build." }],
+        [{ text: "What I value is thinking from both the design and the development side. I clarify users' problems and the purpose of the service, and keep both ease of use and ease of implementation in mind." }],
         [{ text: "I love coming up with new ideas, and I love actually bringing them to life too. From planning and organizing requirements to design and implementation, I've built products in close collaboration with my team." }],
-        [{ text: "Guided by curiosity, I keep taking on new technologies and design challenges." }],
+        [{ text: "Never losing my curiosity, I keep taking on new technologies and design challenges." }],
       ],
       careerPrompt: "Tell me more about your career!",
     },
@@ -171,7 +171,7 @@ export const messages: Record<Locale, Messages> = {
       ],
     },
     projects: {
-      tagline: "Web, app, and graphic work I've created so far.",
+      tagline: "App, web, and graphic work I've created so far.",
       workLabel: "Work",
       personalLabel: "Personal",
       graphicCategories: { recruit: "Recruitment Banners", app: "Social Media Ads", campaign: "E-commerce Banners" },

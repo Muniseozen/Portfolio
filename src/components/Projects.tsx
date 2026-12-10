@@ -9,8 +9,8 @@ import { localize, localePath } from "@/i18n/messages";
 
 const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
 const groups = [
-  { num: "01", title: projectTypeLabels.web, type: "web" },
-  { num: "02", title: projectTypeLabels.app, type: "app" },
+  { num: "01", title: projectTypeLabels.app, type: "app" },
+  { num: "02", title: projectTypeLabels.web, type: "web" },
 ] as const;
 
 /* ─── Grid card ─── */
