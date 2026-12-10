@@ -469,6 +469,29 @@ export default function ProjectDetailContent({ slug }: { slug: string }) {
         </section>
       )}
 
+      {/* Design Rules：設計で決めたルール */}
+      {project.designRules && (
+        <section className="py-6 px-6">
+          <div className="max-w-5xl mx-auto">
+            <FadeIn>
+              <h2 className="section-title text-2xl md:text-3xl font-black mb-5">
+                <span className="gradient-text">Design Rules</span>
+              </h2>
+              <div className="card-dark rounded-2xl p-6">
+                <ul className="space-y-3">
+                  {project.designRules.map((rule) => (
+                    <li key={rule} className="text-sm text-zinc-600 flex items-start gap-2">
+                      <span className="gradient-text mt-1 flex-shrink-0">&bull;</span>
+                      <span>{rule}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </FadeIn>
+          </div>
+        </section>
+      )}
+
       {/* Design System（Prototype なし）: 上部だけ見せ、タップで全体を拡大 */}
       {project.designSystem && !project.prototype && (
         <section className="py-6 px-6">

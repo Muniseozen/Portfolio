@@ -27,10 +27,11 @@ export interface Project {
   type: "web" | "app";
   roleBreakdown: { title: string; tasks: string[] }[];
   challenges: { problem: string; solution: string }[];
+  designRules?: string[]; // 設計で決めたルール（Design Rules として箇条書きで見せる）
   en: ProjectText; // 英語版の文章
 }
 
-type ProjectText = Pick<Project, "title" | "subtitle" | "description" | "longDescription" | "role" | "roleBreakdown" | "challenges" | "screens" | "samples">;
+type ProjectText = Pick<Project, "title" | "subtitle" | "description" | "longDescription" | "role" | "roleBreakdown" | "challenges" | "designRules" | "screens" | "samples">;
 
 export const projects: Project[] = [
   // ── Selected Work ──
@@ -309,9 +310,9 @@ export const projects: Project[] = [
     title: "メンタルヘルス管理システム",
     subtitle: "Web / UI/UX Design",
     description:
-      "従業員のストレスチェックや各種サーベイの結果を確認する、メンタルヘルスケアシステムのUIデザインです。",
+      "企業が従業員のストレスチェックやサーベイを行うサービスです。従業員が結果を見る画面と、企業の担当者が使う管理画面の両方のUIを設計しました。",
     longDescription:
-      "従業員のストレスチェックや各種サーベイの結果を確認する、メンタルヘルスケアシステムのUIデザインです。数値の多い結果画面を、利用者が自身の状態や変化を把握しやすいように設計しました。\n\n総合判定や主要な指標を画面上部にまとめ、全体の傾向から詳しい結果へと読み進められる構成にしています。項目ごとの比較には棒グラフ、時系列の変化には折れ線グラフなど、情報に合わせて表現を使い分けました。グラフで傾向をつかみ、表で具体的な数値を確認できるようにしています。\n\n清潔感のあるブルーを基調に、余白とカードで情報を整理しました。判定は色だけに頼らず、ラベルやアイコンも添えて伝えています。PC・スマートフォンそれぞれで情報の配置を調整し、画面サイズが変わっても結果を確認しやすいデザインにまとめました。",
+      "企業が従業員のストレスチェックやサーベイを行うためのサービスです。従業員が自分の結果を見る画面と、企業の担当者が使う管理画面の2つがあり、両方のUIを設計しました。\n\n結果画面は数字が多く、従業員が「自分は今どういう状態か」をすぐにはつかみにくいことが課題でした。また、サーベイの種類ごとに測り方が違うため、画面ごとに見方が変わると利用者が迷ってしまいます。企業の担当者には、たくさんの数字の中から「どこから対応すればいいか」を見つけられることが求められました。そこで、下の「Design Rules」にまとめたルールを決め、すべての画面に当てはめています。\n\nデザインレビューと開発チームとの仕様調整を経て、デザインを納品しました。",
     role: "UI/UXデザイン",
     tech: ["UI/UX Design", "Figma"],
     gradient: "from-[#9b2c5a] via-[#a83660] to-[#c2456e]",
@@ -335,19 +336,33 @@ export const projects: Project[] = [
       { title: "Design", tasks: ["視認性と操作性を考慮した画面レイアウト・UIデザイン", "デザインレビューへの対応、開発チームとの仕様調整"] },
     ],
     challenges: [],
+    designRules: [
+      "上に総合の判定と大事な数字、下に細かい結果。全体から詳細へ読み進められる構成",
+      "項目どうしの比較は棒グラフ、複数の項目のバランスはレーダーチャート、時間の変化は折れ線グラフ、正確な数字は表",
+      "判定は色だけに頼らず、ラベルとアイコンも付ける。対応が必要な数字は赤い枠とラベルで目立たせる",
+      "サーベイの種類が変わっても、同じ並び・同じ色の意味で読めるよう画面の型をそろえる",
+      "PCとスマートフォンで、情報の並べ方を調整",
+    ],
     en: {
       title: "Mental Health Management System",
       subtitle: "Web / UI/UX Design",
       description:
-        "UI design for a mental health care system where employees review the results of stress checks and other surveys.",
+        "A service that companies use to run stress checks and surveys for their employees. I designed the UI for both the screens where employees see their results and the admin screens used by company staff.",
       longDescription:
-        "UI design for a mental health care system where employees review the results of stress checks and other surveys. I designed the number-heavy results screens so users can easily understand their own condition and how it has changed.\n\nThe overall assessment and key indicators are gathered at the top of the screen, so users can read from overall trends down to detailed results. Each kind of information gets a fitting format: bar charts for comparing items, line charts for changes over time. Charts show the trends, and tables give the specific numbers.\n\nA clean blue base, generous spacing, and cards keep the information organized. Ratings never rely on color alone; labels and icons accompany them. The layout is adjusted separately for desktop and smartphone, so results stay easy to check at any screen size.",
+        "A service that companies use to run stress checks and surveys for their employees. It has two sides: screens where employees see their own results, and admin screens used by the people in charge at each company. I designed the UI for both.\n\nThe results screens are full of numbers, so it was hard for employees to quickly grasp \"how am I doing right now?\" Each type of survey also measures things differently, and if every screen had to be read in a different way, users would get lost. Company staff, meanwhile, needed to find \"where to act first\" among a large number of figures. So I set the rules listed under \"Design Rules\" below and applied them to every screen.\n\nAfter design reviews and spec alignment with the development team, I delivered the final designs.",
       role: "UI/UX Design",
       roleBreakdown: [
         { title: "Planning & Structure", tasks: ["Information design and user flows built around how results are presented", "Turning the screen structure into wireframes"] },
         { title: "Design", tasks: ["Screen layouts and UI design that balance readability and usability", "Handling design reviews and aligning specs with the development team"] },
       ],
       challenges: [],
+      designRules: [
+        "Overall assessment and key numbers at the top, detailed results below, so readers move from the big picture to the details",
+        "Bar charts to compare items, radar charts for the balance across several items, line charts for change over time, and tables for exact numbers",
+        "Ratings never rely on color alone; they also get a label and an icon. Numbers that need action stand out with a red border and label",
+        "One shared screen pattern, so every survey type reads with the same order and the same color meanings",
+        "Information order adjusted separately for desktop and smartphone",
+      ],
       samples: [
         { src: "/images/projects/mental-health-presenteeism-1item.webp", title: "Presenteeism (Single-Item)", width: 1600, height: 2300 },
         { src: "/images/projects/mental-health-presenteeism-who-hpq.webp", title: "Presenteeism (WHO-HPQ)", width: 1600, height: 2376 },
