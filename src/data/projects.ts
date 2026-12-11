@@ -76,11 +76,11 @@ export const projects: Project[] = [
       { problem: "企業の担当者はPCで作業することが多く、スマホアプリだけでは採用業務を進めにくい", solution: "リリース後、企業向けWeb管理システムを1か月で追加開発し、求人作成から候補者の管理・面接日程の調整までPCで完結" },
     ],
     designRules: [
-      "カラーは役割で固定。ブランドのあたたかさを表すオレンジをメイン、情報を整理するニュートラル、状態を伝えるアクセント（グリーン・ブルー・レッド）",
-      "文字は Noto Sans の3つの太さだけ（Regular は本文、Medium はラベル・強調、SemiBold は見出し・ボタン）。サイズは24px〜10pxの7段階",
-      "レイアウトグリッドは、スマホ（430pt）が4列・ガター20px・余白16px、タブレット（874pt）が6列・ガター24px",
-      "アイコンは Iconify の24×24px・#4A4A4A に統一し、ナビゲーションでは Light / Fill のペアで選択状態を表す",
-      "企業側・応募者側の両アプリで共通に使うUIをコンポーネント化し、スワイプカードやスタンプはバリアントで状態を管理",
+      "色はiOSアプリと同じオレンジにそろえ、数字にはアイコンを付けて、文字を読まなくてもひと目で分かるようにする",
+      "左に「企業からのアクション」、右に「求職者からのアクション」、真ん中に「マッチング」。サービスの仕組みをそのまま画面の並びにする",
+      "上に数字、下に分析。ダッシュボードで全体を見てから、一覧、詳細へ進む流れ",
+      "グラフの下に、読み取れる「傾向」を一文で添える",
+      "だいたいの割合を見てほしいデータ（経験年数など）は円グラフにし、正確な数字が必要な人のために下にパーセントも並べる",
     ],
     en: {
       title: "HR Matching Platform",
@@ -100,11 +100,11 @@ export const projects: Project[] = [
         { problem: "Employer staff mostly work on PCs, so a mobile app alone made hiring work hard", solution: "After launch, built a web admin system for employers in one month, so everything from job posts to candidate management and interview scheduling can be done on a PC" },
       ],
       designRules: [
-        "Colors fixed by role: orange as the main color for the brand's warmth, neutrals to organize information, and accents (green, blue, red) to show status",
-        "Only three weights of Noto Sans (Regular for body text, Medium for labels and emphasis, SemiBold for headings and buttons), in a seven-step scale from 24px to 10px",
-        "Layout grid: 4 columns, 20px gutters, and 16px margins on mobile (430pt); 6 columns and 24px gutters on tablet (874pt)",
-        "Icons from Iconify at 24×24px in #4A4A4A, with Light / Fill pairs showing the selected state in navigation",
-        "UI shared by the employer and job-seeker apps built as components, with variants managing the states of swipe cards and stamps",
+        "The same orange as the iOS app, with an icon next to every number so it can be understood at a glance without reading",
+        "\"Actions from companies\" on the left, \"actions from job seekers\" on the right, and \"matches\" in the middle, so the screen layout mirrors how the service works",
+        "Numbers at the top, analysis below. Users see the big picture on the dashboard, then move to lists and details",
+        "Under each chart, one sentence describing the trend it shows",
+        "Data meant to show rough proportions (such as years of experience) as a pie chart, with percentages listed below for anyone who needs exact numbers",
       ],
       samples: [
         { src: "/images/projects/uply-web-dashboard.webp", title: "Dashboard", width: 2400, height: 1533 },
