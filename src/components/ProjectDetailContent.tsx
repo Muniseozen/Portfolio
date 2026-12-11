@@ -81,6 +81,7 @@ export default function ProjectDetailContent({ slug }: { slug: string }) {
 
   const metaItems = [
     { label: "Role", value: project.role },
+    ...(project.kind ? [{ label: "Type", value: project.kind }] : []),
     ...(project.duration ? [{ label: "Duration", value: project.duration }] : []),
     ...(project.team ? [{ label: "Team", value: project.team }] : []),
     { label: "Status", value: project.status },

@@ -6,6 +6,7 @@ export interface Project {
   description: string;
   longDescription: string;
   role: string;
+  kind?: string; // 制作区分。ブランド名を出せない実務は「実務（ブランド名非公開）」と表示する
   tech: string[];
   gradient: string;
   emoji: string;
@@ -30,7 +31,7 @@ export interface Project {
   en: ProjectText; // 英語版の文章
 }
 
-type ProjectText = Pick<Project, "title" | "subtitle" | "description" | "longDescription" | "role" | "roleBreakdown" | "challenges" | "designRules" | "screens" | "samples">;
+type ProjectText = Pick<Project, "title" | "subtitle" | "description" | "longDescription" | "role" | "kind" | "roleBreakdown" | "challenges" | "designRules" | "screens" | "samples">;
 
 export const projects: Project[] = [
   // ── Selected Work ──
@@ -353,6 +354,7 @@ export const projects: Project[] = [
     longDescription:
       "30〜40代の女性に向けた連載美容コラムの、スマートフォン専用のページデザインです。シリーズの中から、「UVケア」「毛穴ケア」「コラーゲン」をテーマにした3号をピックアップしました。\n\n淡い配色と繊細な装飾で、甘くなりすぎない、清潔感のある女性らしさを表現しました。長い記事でもスマートフォンで読み進めやすいよう、見出しや余白で情報を区切り、比較は横並び、ポイントは番号付きで整理しています。図解やイラストも交え、内容を視覚的に理解しやすくしました。\n\nシリーズ共通のタイトルや見出しのルールを保ちながら、号ごとにアクセントカラーや囲みの形を変え、統一感とテーマごとの違いを両立させています。",
     role: "企画・デザイン",
+    kind: "実務（ブランド名非公開）",
     tech: ["Editorial Design", "Figma"],
     gradient: "from-[#c2456e] via-[#d4567e] to-[#e88560]",
     emoji: "&#x1F484;",
@@ -391,6 +393,7 @@ export const projects: Project[] = [
       longDescription:
         "Smartphone-only page design for a beauty column series aimed at women in their 30s and 40s. From the series, I picked three issues on UV care, pore care, and collagen.\n\nPale colors and delicate ornaments express a clean, feminine feel that never gets too sweet. So that long articles stay easy to read on a smartphone, information is divided with headings and spacing, comparisons are laid out side by side, and key points are numbered. Diagrams and illustrations make the content easier to grasp visually.\n\nWhile keeping the series' shared rules for titles and headings, each issue changes its accent color and box shapes, balancing consistency with the character of each theme.",
       role: "Planning / Design",
+      kind: "Work (brand undisclosed)",
       roleBreakdown: [
         { title: "Planning & Structure", tasks: ["Sorting out the message and the priority of information", "Planning the page structure for each article"] },
         { title: "Design", tasks: ["Page design for smartphones", "Colors and ornaments tailored to each issue's theme", "Coordinating with related departments and handling revisions"] },
@@ -424,6 +427,7 @@ export const projects: Project[] = [
     longDescription:
       "企業が従業員のストレスチェックやサーベイを行うためのサービスです。従業員が自分の結果を見る画面と、企業の担当者が使う管理画面の2つがあり、両方のUIを設計しました。\n\n数字の多い画面を、従業員にも企業の担当者にも読み取りやすくすることを目指しました。課題と解決は下の「Challenges」に、すべての画面に当てはめたルールは「Design Rules」にまとめています。\n\nデザインレビューと開発チームとの仕様調整を経て、デザインを納品しました。",
     role: "UI/UXデザイン",
+    kind: "実務（ブランド名非公開）",
     tech: ["UI/UX Design", "Figma"],
     gradient: "from-[#9b2c5a] via-[#a83660] to-[#c2456e]",
     emoji: "&#x1F4CA;",
@@ -465,6 +469,7 @@ export const projects: Project[] = [
       longDescription:
         "A service that companies use to run stress checks and surveys for their employees. It has two sides: screens where employees see their own results, and admin screens used by the people in charge at each company. I designed the UI for both.\n\nThe goal was to make number-heavy screens easy to read for both employees and company staff. The challenges and how I solved them are under \"Challenges\" below, and the rules applied to every screen are under \"Design Rules.\"\n\nAfter design reviews and spec alignment with the development team, I delivered the final designs.",
       role: "UI/UX Design",
+      kind: "Work (brand undisclosed)",
       roleBreakdown: [
         { title: "Planning & Structure", tasks: ["Information design and user flows built around how results are presented", "Turning the screen structure into wireframes"] },
         { title: "Design", tasks: ["Screen layouts and UI design that balance readability and usability", "Handling design reviews and aligning specs with the development team"] },
@@ -498,6 +503,7 @@ export const projects: Project[] = [
     longDescription:
       "応募者の管理と、入職までの手続きをまとめたスタッフ管理システムのUIデザインです。\n\n管理者向けのPC画面では、応募者の氏名・連絡先・来場情報・ステータスを一覧で確認でき、詳細や受注情報へすぐに移動できる構成にしました。ステータスは色付きのラベルで示し、対応状況をひと目で把握できるようにしています。\n\n応募者向けのスマートフォン画面では、入職までの手続きを4つのステップに分け、いま何をすればよいかが分かるマイページにまとめました。",
     role: "UI/UXデザイン",
+    kind: "実務（ブランド名非公開）",
     tech: ["UI/UX Design", "Figma"],
     gradient: "from-[#9b2c5a] via-[#a83660] to-[#c2456e]",
     emoji: "&#x1F4CB;",
@@ -538,6 +544,7 @@ export const projects: Project[] = [
       longDescription:
         "UI design for a staff management system that brings together applicant management and the steps up to onboarding.\n\nOn the desktop screen for administrators, applicants' names, contact details, visit information, and status are listed in one table, with quick access to their details and order information. Statuses are shown as colored labels so progress can be grasped at a glance.\n\nOn the smartphone screen for applicants, the steps up to onboarding are divided into four stages and gathered on a My Page that makes clear what to do next.",
       role: "UI/UX Design",
+      kind: "Work (brand undisclosed)",
       roleBreakdown: [
         { title: "Planning & Structure", tasks: ["Information design and content structure based on the plan", "User flows and screen transitions", "Wireframes"] },
         { title: "Design", tasks: ["UI design for the admin screens, dashboard, lists, and detail views", "Aligning specs with the development team and handling design revisions"] },
