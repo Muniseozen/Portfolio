@@ -349,7 +349,7 @@ export default function ProjectDetailContent({ slug }: { slug: string }) {
                   </p>
                 ))}
                 {/* サンプル画面がある場合は、実際の画面ではない旨を添える */}
-                {project.samples && <p className="text-sm text-zinc-600 leading-relaxed">{m.projects.sampleNote}</p>}
+                {project.samples && !project.samplesArePublic && <p className="text-sm text-zinc-600 leading-relaxed">{m.projects.sampleNote}</p>}
               </div>
             </FadeIn>
             <FadeIn delay={0.15}>
@@ -537,8 +537,8 @@ export default function ProjectDetailContent({ slug }: { slug: string }) {
               <h2 className="section-title text-2xl md:text-3xl font-black mb-5">
                 <span className="gradient-text">Sample Screens</span>
               </h2>
-              {/* 4枚以上はグリッドにし、各画面を切らずに全体を見せる（タップで拡大）。縦長の画面は2段分の高さを使う。3枚までは縦横比で幅を配分し、高さをそろえて横に並べる */}
-              {project.samples.length > 3 ? (
+              {/* 横長の画面を含む4枚以上はグリッドにし、各画面を切らずに全体を見せる（タップで拡大）。縦長の画面は2段分の高さを使う。3枚まで、または縦長だけのときは縦横比で幅を配分し、高さをそろえて横に並べる */}
+              {project.samples.length > 3 && project.samples.some((s) => s.width > s.height) ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 md:grid-flow-dense gap-4 items-start">
                   {project.samples.map((sample) => (
                     <div key={sample.src} className={sample.height > sample.width ? "md:row-span-2" : undefined}>

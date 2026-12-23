@@ -20,6 +20,7 @@ export interface Project {
   designDoc?: string; // デザイン説明資料（PDF）をページ内に埋め込んで見せる
   screens?: { src: string; label: string; title: string; width: number; height: number }[]; // 縦長のスマホ画面を並べて見せる（各画面は枠内スクロール）
   samples?: { src: string; title: string; width: number; height: number }[]; // ページ下部にその他の画面を横並びで見せる
+  samplesArePublic?: boolean; // 公開中の実際の画面なら true（「公開できないためサンプルを掲載」の注記を出さない）
   duration: string;
   team: string;
   status: string;
@@ -169,15 +170,22 @@ export const projects: Project[] = [
     description:
       "自社コーポレートサイトのリニューアルとブランディングです。サイト構成・コピーライティング・デザインを担当しました。",
     longDescription:
-      "自社コーポレートサイト（y-n-p.co.jp）のリニューアルプロジェクトです。サイト全体の構成設計と文章作成から、ブランドイメージの刷新、FigmaでのUI/UXデザインまでを担当しました。フロントエンド実装のコードレビューとWordPress構築のディレクションも行いました。",
+      "自社コーポレートサイト（y-n-p.co.jp）のリニューアルプロジェクトです。サイト全体の構成設計と文章作成から、ブランドイメージの刷新、FigmaでのUI/UXデザインまでを担当しました。フロントエンド実装のコードレビューとWordPress構築のディレクションも行いました。\n\n以前のサイトは、求職者にとってもクライアントにとっても必要な情報が少なく、会社の魅力や強みが十分に伝わっていませんでした。そこで、まず会社のミッションとビジョンを明確にし、読み手ごとに伝える内容を整理しました。求職者には研修内容や福利厚生を、クライアントには事業内容やサービスの強みを具体的に伝えられるよう、情報設計と文章を見直しました。\n\nデザイン面では、ブランドコンセプトに合わせてカラー・フォント・ビジュアルを一新しました。",
     role: "企画・UI/UXデザイン",
     tech: ["UI/UX Design", "Figma", "HTML", "CSS", "JavaScript", "WordPress"],
     gradient: "from-[#9b2c5a] via-[#a83660] to-[#c2456e]",
     emoji: "&#x1F3A8;",
     thumbnail: "/images/projects/ynp-thumbnail.webp",
     url: "https://y-n-p.co.jp/",
-    preview: "/images/projects/ynp-preview.webp",
+    preview: "/images/projects/ynp-main.webp",
     designProcess: "/images/projects/ynp-figma-grids.webp",
+    samples: [
+      { src: "/images/projects/ynp-about.webp", title: "私たちについて", width: 1920, height: 5507 },
+      { src: "/images/projects/ynp-recruit.webp", title: "リクルート", width: 1920, height: 5451 },
+      { src: "/images/projects/ynp-training.webp", title: "研修制度", width: 1920, height: 8543 },
+      { src: "/images/projects/ynp-benefits.webp", title: "福利厚生", width: 1920, height: 7751 },
+    ],
+    samplesArePublic: true,
     duration: "2025.1 — 2025.9",
     team: "",
     status: "Completed",
@@ -204,7 +212,7 @@ export const projects: Project[] = [
       description:
         "Renewal and rebranding of the company's corporate website. Handled site structure, copywriting, and design.",
       longDescription:
-        "A renewal project for the company's corporate website (y-n-p.co.jp). I handled everything from the overall site structure and copywriting to refreshing the brand image and UI/UX design in Figma. I also reviewed the frontend code and directed the WordPress build.",
+        "A renewal project for the company's corporate website (y-n-p.co.jp). I handled everything from the overall site structure and copywriting to refreshing the brand image and UI/UX design in Figma. I also reviewed the frontend code and directed the WordPress build.\n\nThe previous site offered too little information for both job seekers and clients, so the company's appeal and strengths weren't coming across. I started by clarifying the company's mission and vision, then organized what to say to each audience. I reworked the information architecture and copy to give job seekers specifics on training and benefits, and clients a clear picture of the services and their strengths.\n\nOn the design side, I renewed the colors, fonts, and visuals to match the brand concept.",
       role: "Planning / UI/UX Design",
       roleBreakdown: [
         { title: "Design", tasks: ["Wireframes and UI design in Figma", "Responsive design planning"] },
@@ -220,6 +228,12 @@ export const projects: Project[] = [
         "A shared column grid on every page to align elements",
         "Every page opens with a large English heading (ABOUT US, RECRUIT, NEWS, and so on)",
         "Main pages end with links to Training, Benefits, and Office so visitors keep exploring",
+      ],
+      samples: [
+        { src: "/images/projects/ynp-about.webp", title: "About Us", width: 1920, height: 5507 },
+        { src: "/images/projects/ynp-recruit.webp", title: "Recruit", width: 1920, height: 5451 },
+        { src: "/images/projects/ynp-training.webp", title: "Training", width: 1920, height: 8543 },
+        { src: "/images/projects/ynp-benefits.webp", title: "Benefits", width: 1920, height: 7751 },
       ],
     },
   },
