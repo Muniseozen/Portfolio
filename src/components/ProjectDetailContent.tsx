@@ -231,9 +231,9 @@ export default function ProjectDetailContent({ slug }: { slug: string }) {
                 </div>
               </div>
             ) : project.preview ? (
-              // SP版があれば PC版の右に高さをそろえて並べる
+              // SP版があれば PC版の右に高さをそろえて並べる。PC版だけのときは少し横長の窓にして中央に置く
               <div className="flex flex-col md:flex-row gap-4">
-              <div className={`flex-1 min-w-0 ${project.previewSp ? "rounded-xl" : "rounded-3xl"} overflow-hidden border border-black/[0.06] shadow-sm`}>
+              <div className={`flex-1 min-w-0 rounded-xl ${project.previewSp ? "" : "md:max-w-[816px] mx-auto w-full"} overflow-hidden border border-black/[0.06] shadow-sm`}>
                 <div className="bg-zinc-100 px-4 py-2 flex items-center gap-2 border-b border-black/[0.06]">
                   <div className="flex gap-1.5">
                     <div className="w-3 h-3 rounded-full bg-red-400/70" />
@@ -248,7 +248,7 @@ export default function ProjectDetailContent({ slug }: { slug: string }) {
                     </div>
                   )}
                 </div>
-                <div className={`${project.previewSp ? "max-h-[480px]" : "max-h-[600px]"} overflow-y-auto`}>
+                <div className={`${project.previewSp ? "max-h-[480px]" : "max-h-[460px]"} overflow-y-auto`}>
                   <button
                     type="button"
                     onClick={() => setScreenView({ src: project.preview!, alt: `${project.title} - Preview`, width: 1920, height: 3000 })}
@@ -424,8 +424,9 @@ export default function ProjectDetailContent({ slug }: { slug: string }) {
             <FadeIn>
               <ol className="border-y border-black/[0.08] divide-y divide-black/[0.08]">
                 {project.challenges.map((item, index) => (
-                  <li key={index} className="py-5 grid grid-cols-[2.5rem_1fr] gap-x-2">
-                    <span className="text-sm font-mono text-[#a8305f] pt-0.5">{String(index + 1).padStart(2, "0")}</span>
+                  <li key={index} className="py-5 grid grid-cols-[2.75rem_1fr] md:grid-cols-[4.5rem_1fr] gap-x-4 md:gap-x-6 items-center">
+                    {/* 番号は装飾。大きくする代わりに、文章より目立たないよう薄くする */}
+                    <span aria-hidden className="text-4xl md:text-6xl leading-none font-mono tracking-tighter text-[#d4567e]/50 select-none">{String(index + 1).padStart(2, "0")}</span>
                     <div>
                       <p className="text-sm font-light text-zinc-600 leading-relaxed">
                         <span className="sr-only">{m.projects.challengeLabel}: </span>
@@ -537,7 +538,7 @@ export default function ProjectDetailContent({ slug }: { slug: string }) {
               <h2 className="section-title text-2xl md:text-3xl font-black mb-5">
                 <span className="gradient-text">Sample Screens</span>
               </h2>
-              {/* 横長の画面を含む4枚以上はグリッドにし、各画面を切らずに全体を見せる（タップで拡大）。縦長の画面は2段分の高さを使う。3枚まで、または縦長だけのときは縦横比で幅を配分し、高さをそろえて横に並べる */}
+              {/* 横長の画面を含む4枚以上はグリッドにし、各画面を切らずに全体を見せる（タップで拡大）。縦長の画面は2段分の高さを使う。3枚まで、または縦長だけのときは横幅をそろえて横に並べる（PC と SP が混ざるときだけ、縦横比で幅を配分して高さをそろえる） */}
               {project.samples.length > 3 && project.samples.some((s) => s.width > s.height) ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 md:grid-flow-dense gap-4 items-start">
                   {project.samples.map((sample) => (
@@ -566,7 +567,7 @@ export default function ProjectDetailContent({ slug }: { slug: string }) {
                 {project.samples.map((sample) => (
                   <div
                     key={sample.src}
-                    style={{ "--ratio": (sample.width / sample.height) * 100 } as React.CSSProperties} // flex-grow の合計が1未満だと横幅が余るため100倍する
+                    style={{ "--ratio": project.samples!.some((s) => s.width < 600) ? (sample.width / sample.height) * 100 : 1 } as React.CSSProperties} // flex-grow の合計が1未満だと横幅が余るため100倍する
                     className={`md:[flex:var(--ratio)_1_0%] ${sample.width < 600 ? "w-full max-w-[260px] mx-auto md:max-w-none md:mx-0" : ""}`}
                   >
                     <p className="text-sm text-zinc-500 mb-2">{sample.title}</p>
