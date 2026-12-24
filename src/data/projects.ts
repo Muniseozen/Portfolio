@@ -123,7 +123,7 @@ export const projects: Project[] = [
   {
     id: 5,
     slug: "mycloset",
-    title: "My Closet",
+    title: "インフルエンサー向け中古売買アプリ",
     subtitle: "iOS / UI/UX Design / PM",
     description:
       "インフルエンサー向けのフリマアプリです。出品・購入・決済までアプリ内で完結し、SNSシェア・クーポン機能も搭載しています。",
@@ -147,7 +147,7 @@ export const projects: Project[] = [
     ],
     challenges: [],
     en: {
-      title: "My Closet",
+      title: "Secondhand Marketplace App for Influencers",
       subtitle: "iOS / UI/UX Design / PM",
       description:
         "A flea-market app for influencers. Listing, purchase, and payment all happen in-app, with social sharing and coupon features.",

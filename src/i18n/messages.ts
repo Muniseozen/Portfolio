@@ -166,7 +166,7 @@ export const messages: Record<Locale, Messages> = {
   },
   en: {
     hero: {
-      intro: "Ideas into design, and design into working products.\nI aim for designs that are kind to both the people who use them and the people who build them.",
+      intro: "Ideas into design, and design into working products.\nI aim for designs that are kind to both users and builders.",
       avatarLabel: "Avatar. Its eyes follow your mouse, and it waves when you click",
     },
     about: {

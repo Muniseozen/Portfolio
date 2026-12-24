@@ -341,7 +341,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 1.3 }}
-              className="text-sm md:text-base text-zinc-600 max-w-2xl leading-relaxed whitespace-pre-line [word-break:auto-phrase]"
+              className="text-sm md:text-base text-zinc-600 max-w-2xl lg:max-w-[27rem] leading-relaxed whitespace-pre-line [word-break:auto-phrase]"
             >
               {m.hero.intro}
             </motion.p>

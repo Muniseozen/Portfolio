@@ -79,7 +79,7 @@ export const careerProjects: CareerProject[] = [
   },
   {
     period: "2023.5 — 2024.12",
-    title: "My Closet（インフルエンサー向けフリマアプリ）",
+    title: "インフルエンサー向け中古売買アプリ",
     role: "リーダー・UI/UX設計・iOS実装",
     description: [
       "2023年7月に開発部門を立ち上げ、開発ルールやGitHub・タスク管理ツールを整備",
@@ -95,7 +95,7 @@ export const careerProjects: CareerProject[] = [
       tech: ["Swift", "Swift Data", "AWS Lambda", "API Gateway", "MySQL", "S3"],
     },
     en: {
-      title: "My Closet (Marketplace App for Influencers)",
+      title: "Secondhand Marketplace App for Influencers",
       role: "Lead, UI/UX Design & iOS Development",
       description: [
         "Launched the development department in July 2023 and set up dev rules, GitHub, and task management",
